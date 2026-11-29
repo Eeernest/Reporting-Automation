@@ -1,4 +1,5 @@
 from datetime import date
+from decimal import Decimal
 from unittest.mock import AsyncMock
 
 from httpx import AsyncClient, ASGITransport
@@ -64,6 +65,7 @@ def integ_item_obj(registered_project_obj):
     name="test item",
     item_type=ItemType.wardrobe,
     item_status=ItemStatus.estimation,
+    value=Decimal("4600.24"),
     description="project dsecription",
   )
 
@@ -112,6 +114,7 @@ def unit_item_obj():
     name="test item",
     item_type=ItemType.wardrobe,
     item_status=ItemStatus.estimation,
+    value=Decimal("4600.24"),
     description="project dsecription",
   )
 
