@@ -90,6 +90,7 @@ async def registered_item_obj(
     name=integ_item_obj.name,
     item_type=integ_item_obj.item_type,
     item_status=integ_item_obj.item_status,
+    value=integ_item_obj.value,
     description=integ_item_obj.description
   )
 
