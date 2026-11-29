@@ -1,3 +1,5 @@
+from tkinter import N
+
 import pytest
 from sqlalchemy.exc import IntegrityError
 
@@ -439,6 +441,48 @@ async def test_update_status_history_database_integrity_error(
       unit_item_status_obj,
       {"item_status": "Production"}
     )
+
+  assert isinstance(exc.value, e.DatabaseIntegrityError)
+  assert exc.value.detail == e.DatabaseIntegrityError.detail
+
+
+# delete_status_history
+
+@pytest.mark.anyio
+@pytest.mark.unit
+async def test_delete_status_history_success(
+  mock_item_repo,
+  mock_item_session,
+  unit_item_service,
+  unit_item_status_obj
+):
+  mock_item_repo.delete_status_history.return_value = None
+  mock_item_session.commit.return_value = None
+
+  result = await unit_item_service.delete_status_history(unit_item_status_obj)
+
+  assert result is None
+
+
+@pytest.mark.anyio
+@pytest.mark.unit
+async def test_delete_status_history_database_integrity_error(
+  mock_item_repo,
+  mock_item_session,
+  unit_item_service,
+  unit_item_status_obj
+):
+  mock_item_repo.delete_status_history.return_value = None
+  mock_item_session.commit.side_effect = IntegrityError(
+    "stmt",
+    "params",
+    "db_error"
+  )
+
+  mock_item_session.refresh.return_value = None
+
+  with pytest.raises(e.DatabaseIntegrityError) as exc:
+    await unit_item_service.delete_status_history(unit_item_status_obj)
 
   assert isinstance(exc.value, e.DatabaseIntegrityError)
   assert exc.value.detail == e.DatabaseIntegrityError.detail
