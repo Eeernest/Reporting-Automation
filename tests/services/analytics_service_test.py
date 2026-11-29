@@ -17,4 +17,4 @@ async def test_calculate_project_profit_success(
 
   result = await unit_analytics_service.calculate_project_profit(unit_project_obj.id)
 
-  assert result == profit
+  assert result["profit"] == profit
