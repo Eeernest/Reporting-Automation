@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import Column, ForeignKey, Integer, String, DateTime
+from sqlalchemy import Column, DECIMAL, ForeignKey, Integer, String, DateTime
 from sqlalchemy.orm import Relationship
 
 from app.db.database import Base
@@ -15,6 +15,7 @@ class Item(Base):
   name = Column(String, nullable=False)
   item_type = Column(String, nullable=False, index=True)
   item_status = Column(String, nullable=False, index=True)
+  value = Column(DECIMAL(precision=10, scale=2))
   description = Column(String)
   created_at = Column(DateTime, default=datetime.utcnow)
   updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
