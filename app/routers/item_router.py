@@ -39,8 +39,7 @@ async def get_item(
 ):
   return await service.get_item(
     item_id=item_id,
-    project_id=project.id,
-    user_id=project.user_id
+    project_id=project.id
   )
 
 @router.get(
