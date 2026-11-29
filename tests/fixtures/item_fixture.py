@@ -6,7 +6,6 @@ from httpx import AsyncClient, ASGITransport
 import pytest
 
 from app.dependencies.item_dependency import get_item_service
-from app.dependencies.permit_dependency import get_current_user
 from app.dependencies.project_dependency import get_verified_project
 from app.enums.item_enum import ItemStatus, ItemType
 from app.main import app
@@ -26,12 +25,7 @@ def integ_item_service(integ_item_repo, db_session):
   return ItemService(integ_item_repo, db_session)
 
 @pytest.fixture
-async def integ_item_router(
-  integ_item_service,
-  saved_user_obj,
-  registered_project_obj
-):
-  app.dependency_overrides[get_current_user] = lambda: saved_user_obj
+async def integ_item_router(integ_item_service, registered_project_obj):
   app.dependency_overrides[get_verified_project] = lambda: registered_project_obj
   app.dependency_overrides[get_item_service] = lambda: integ_item_service
 
