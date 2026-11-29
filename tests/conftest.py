@@ -1,5 +1,3 @@
-from unittest.mock import AsyncMock, Mock, MagicMock
-
 import pytest
 from redis.asyncio import Redis
 from sqlalchemy.pool import NullPool
@@ -12,6 +10,7 @@ from app.models.user_model import User
 
 pytest_plugins = [
   "anyio",
+  "tests.fixtures.analytics_fixture",
   "tests.fixtures.auth_fixture",
   "tests.fixtures.client_fixture",
   "tests.fixtures.expense_fixture",
