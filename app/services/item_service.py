@@ -98,7 +98,7 @@ class ItemService:
   async def delete_item(self, item_obj: Item) -> None:
     await self.item_repo.delete_item(item_obj)
 
-    await self._commit_or_raise(item_obj=None)
+    await self._commit_or_raise(item_obj=None, status_history_obj=None)
 
 
   # ItemStatusHistory Model
@@ -132,6 +132,11 @@ class ItemService:
     )
 
     return updated_status_history
+
+  async def delete_status_history(self, status_history_obj: ItemStatusHistory) -> None:
+    await self.item_repo.delete_status_history(status_history_obj)
+
+    await self._commit_or_raise(item_obj=None, status_history_obj=None)
 
 
   # Helper Methods
