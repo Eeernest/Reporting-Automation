@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import Column, DECIMAL, ForeignKey, Integer, String, Date, DateTime
+from sqlalchemy import Column, ForeignKey, Integer, String, Date, DateTime
 from sqlalchemy.orm import Relationship
 
 from app.db.database import Base
@@ -13,7 +13,6 @@ class Project(Base):
   user_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
   client_id = Column(Integer, ForeignKey("clients.id"), nullable=False, index=True)
   name = Column(String, nullable=False)
-  value = Column(DECIMAL(precision=10, scale=2))
   location = Column(String)
   description = Column(String)
   est_end_date = Column(Date)
