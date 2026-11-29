@@ -373,3 +373,22 @@ async def test_update_sattus_history_no_field_provided_error(
 
   assert result.status_code == status.HTTP_400_BAD_REQUEST
   assert data["detail"] == e.NoFieldProvidedError.detail
+
+
+# delete_status_history
+
+@pytest.mark.anyio
+@pytest.mark.integration
+async def test_delete_status_history_success(
+  integ_item_router,
+  registered_item_obj,
+  commited_item_status_obj
+):
+  item = registered_item_obj
+  history = commited_item_status_obj
+
+  result = await integ_item_router.delete(
+    f"/projects/{item.project_id}/items/{history.item_id}/status_history/{history.id}"
+  )
+
+  assert result.status_code == status.HTTP_204_NO_CONTENT
