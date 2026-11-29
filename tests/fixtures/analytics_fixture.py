@@ -1,7 +1,11 @@
 from unittest.mock import AsyncMock
 
+from httpx import AsyncClient, ASGITransport
 import pytest
 
+from app.dependencies.analytics_dependency import get_analytics_service
+from app.dependencies.project_dependency import get_verified_project
+from app.main import app
 from app.repositories.analytics_repository import AnalyticsRepository
 from app.services.analytics_service import AnalyticsService
 
@@ -10,6 +14,20 @@ from app.services.analytics_service import AnalyticsService
 @pytest.fixture
 def integ_analytics_repo(db_session):
   return AnalyticsRepository(db_session)
+
+@pytest.fixture
+def integ_analytics_service(integ_analytics_repo):
+  return AnalyticsService(integ_analytics_repo)
+
+@pytest.fixture
+async def integ_analytics_router(integ_analytics_service, registered_project_obj):
+  app.dependency_overrides[get_verified_project] = lambda: registered_project_obj
+  app.dependency_overrides[get_analytics_service] = lambda: integ_analytics_service
+
+  async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as c:
+    yield c
+
+  app.dependency_overrides.clear()
 
 
 # Unit
