@@ -29,6 +29,7 @@ async def test_register_item_success(
     item_type=unit_item_obj.item_type,
     item_status=unit_item_obj.item_status,
     description=unit_item_obj.description,
+    value=unit_item_obj.value,
     execution_date=unit_item_status_obj.execution_date
   )
 
@@ -58,6 +59,7 @@ async def test_register_item_add_item_database_error(
       item_type=unit_item_obj.item_type,
       item_status=unit_item_obj.item_status,
       description=unit_item_obj.description,
+      value=unit_item_obj.value,
       execution_date=unit_item_status_obj.execution_date
     )
 
@@ -88,6 +90,7 @@ async def test_register_item_add_status_history_database_error(
       name=unit_item_obj.name,
       item_type=unit_item_obj.item_type,
       item_status=unit_item_obj.item_status,
+      value=unit_item_obj.value,
       description=unit_item_obj.description,
       execution_date=unit_item_status_obj.execution_date
     )
