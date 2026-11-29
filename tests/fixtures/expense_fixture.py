@@ -1,3 +1,4 @@
+from decimal import Decimal
 from unittest.mock import AsyncMock
 
 from httpx import AsyncClient, ASGITransport
@@ -67,7 +68,7 @@ def integ_expense_obj(registered_item_obj, registered_project_obj):
     project_id=registered_project_obj.id,
     item_id=registered_item_obj.id,
     expense_type=ExpenseType.materials,
-    amount=3000.12
+    amount=Decimal("3000.12")
   )
 
 @pytest.fixture
@@ -85,5 +86,5 @@ def unit_expense_obj():
     project_id=12,
     item_id=13,
     expense_type=ExpenseType.materials,
-    amount=3000.12
+    amount=Decimal("3000.12")
   )
