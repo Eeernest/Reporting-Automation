@@ -8,5 +8,7 @@ class AnalyticsService:
 
   # Main Methods
 
-  async def calculate_project_profit(self, project_id: int) -> Decimal:
-    return await self.analytics_repo.calculate_project_profit(project_id)
+  async def calculate_project_profit(self, project_id: int) -> dict[str, Decimal]:
+    profit = await self.analytics_repo.calculate_project_profit(project_id)
+
+    return {"profit": profit}
