@@ -1,4 +1,5 @@
 from datetime import date
+from decimal import Decimal
 from typing import Any
 
 from sqlalchemy.exc import IntegrityError
@@ -29,6 +30,7 @@ class ItemService:
     name: str,
     item_type: ItemType,
     item_status: ItemStatus,
+    value: Decimal | None = None,
     description: str | None = None,
     execution_date: date | None = None
   ) -> Item:
@@ -37,6 +39,7 @@ class ItemService:
       name=name,
       item_type=item_type,
       item_status=item_status,
+      value=value,
       description=description
     )
 
