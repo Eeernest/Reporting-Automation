@@ -14,6 +14,7 @@ async def test_register_item_success(integ_item_router, registered_project_obj):
     "name": "test item",
     "item_type": "Wardrobe",
     "item_status": "Measurements",
+    "value": "2700.32",
     "description": "test description"
   }
 
@@ -40,6 +41,7 @@ async def test_register_item_credentials_validation_error(
     "name": "a" * 101,
     "item_type": "invalid_item_type",
     "item_status": "invalid_item_status",
+    "value": "1231233232.123123",
     "description": "b" * 301
   }
 
@@ -54,7 +56,8 @@ async def test_register_item_credentials_validation_error(
   assert data["detail"][0]["field_name"] == "name"
   assert data["detail"][1]["field_name"] == "item_type"
   assert data["detail"][2]["field_name"] == "item_status"
-  assert data["detail"][3]["field_name"] == "description"
+  assert data["detail"][3]["field_name"] == "value"
+  assert data["detail"][4]["field_name"] == "description"
 
 
 # get_item
@@ -206,6 +209,7 @@ async def test_update_item_invalid_credentials_error(
   request = {
     "name": "a" * 101,
     "item_type": "invalid_item_type",
+    "value": "12312312123123.32132",
     "description": "b" * 301
   }
 
@@ -219,7 +223,8 @@ async def test_update_item_invalid_credentials_error(
   assert result.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
   assert data["detail"][0]["field_name"] == "name"
   assert data["detail"][1]["field_name"] == "item_type"
-  assert data["detail"][2]["field_name"] == "description"
+  assert data["detail"][2]["field_name"] == "value"
+  assert data["detail"][3]["field_name"] == "description"
 
 @pytest.mark.anyio
 @pytest.mark.integration
