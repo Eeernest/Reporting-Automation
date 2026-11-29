@@ -23,15 +23,12 @@ class ItemRepository:
     self,
     item_id: int,
     project_id: int,
-    user_id: int
   ) -> Item | None:
     stmt = (
       select(Item)
-      .join(Project, Item.project_id == Project.id)
       .where(
         Item.id == item_id,
-        Item.project_id == project_id,
-        Project.user_id == user_id
+        Item.project_id == project_id
       )
     )
 
