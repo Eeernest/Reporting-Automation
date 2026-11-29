@@ -98,3 +98,6 @@ class ItemRepository:
     result = await self.session.execute(stmt)
 
     return list(result.scalars().all())
+
+  async def delete_status_history(self, status_history: ItemStatusHistory) -> None:
+    await self.session.delete(status_history)
