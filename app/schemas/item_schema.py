@@ -11,6 +11,7 @@ class RegisterItemRequest(BaseModel):
   name: t.ValidItemName
   item_type: ItemType
   item_status: ItemStatus
+  value: t.ValidMoney | None = None
   description: t.ValidItemDescription | None = None
   execution_date: date | None = None
 
@@ -21,6 +22,7 @@ class ChangeItemStatusRequest(BaseModel):
 class UpdateItemRequest(BaseModel):
   name: t.ValidItemName | None = None
   item_type: ItemType | None = None
+  value: t.ValidMoney | None = None
   description: t.ValidItemDescription | None = None
 
 class UpdateStatusHistoryRequest(BaseModel):
@@ -40,6 +42,7 @@ class GetItemResponse(BaseModel):
   name: t.ValidItemName
   item_type: ItemType
   item_status: ItemStatus
+  value: t.ValidMoney | None
   description: t.ValidItemDescription | None
 
 class GetStatusHistoryResponse(BaseModel):
@@ -56,9 +59,10 @@ class ChangeItemStatusResponse(BaseModel):
 class UpdateItemResponse(BaseModel):
   id: int
   project_id: int
-  name: t.ValidItemName | None = None
-  item_type: ItemType | None = None
-  description: t.ValidItemDescription | None = None
+  name: t.ValidItemName | None
+  item_type: ItemType | None
+  value: t.ValidMoney | None
+  description: t.ValidItemDescription | None
 
 class UpdateStatusHistoryResponse(BaseModel):
   id: int
