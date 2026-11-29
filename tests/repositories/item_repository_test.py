@@ -146,3 +146,18 @@ async def test_get_all_status_histories_by_owner_return_empty_list_success(
 
   assert len(result) == 0
   assert result == []
+
+
+# delete_status_history
+
+@pytest.mark.anyio
+@pytest.mark.integration
+async def test_delete_status_history_success(integ_item_repo, commited_item_status_obj):
+  await integ_item_repo.delete_status_history(commited_item_status_obj)
+
+  result = await integ_item_repo.get_status_history_by_id_and_owner(
+    commited_item_status_obj.id,
+    commited_item_status_obj.item_id
+  )
+
+  assert result is None
