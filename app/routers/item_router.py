@@ -129,3 +129,13 @@ async def update_status_history(
     status_history_obj=status_history,
     update_data=request.model_dump(exclude_unset=True)
   )
+
+@router.delete(
+  "/projects/{project_id}/items/{item_id}/status_history/{status_history_id}",
+  status_code=status.HTTP_204_NO_CONTENT
+)
+async def delete_status_history(
+  status_history: VerifiedStatusHistoryDep,
+  service: ItemServiceDep
+):
+  return await service.delete_status_history(status_history)
