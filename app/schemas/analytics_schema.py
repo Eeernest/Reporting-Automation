@@ -1,8 +1,8 @@
-from pydantic import BaseModel
+from decimal import Decimal
 
-import app.core.types as t
+from pydantic import BaseModel
 
 # Responses
 
 class CalculateProjectProfitResponse(BaseModel):
-  profit: t.ValidMoney
+  profit: Decimal
