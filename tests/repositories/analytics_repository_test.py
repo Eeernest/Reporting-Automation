@@ -50,3 +50,31 @@ async def test_calculate_project_profit_return_negative_number_success(
   )
 
   assert result < 0
+
+
+# get_item_type_avg_profit
+
+@pytest.mark.anyio
+@pytest.mark.integration
+async def test_get_item_type_avg_profit_success(
+  integ_analytics_repo,
+  saved_user_obj,
+  registered_item_obj,
+  registered_expense_obj
+):
+  result = await integ_analytics_repo.get_item_type_avg_profit(saved_user_obj.id)
+
+  profit = (registered_item_obj.value - registered_expense_obj.amount)
+
+  assert len(result) == 1
+  assert result[0]["item_type"] == registered_item_obj.item_type
+  assert result[0]["average_profit"] == profit / result[0]["items_count"]
+
+@pytest.mark.anyio
+@pytest.mark.integration
+async def test_get_item_type_avg_profit_return_empty_list_success(
+  integ_analytics_repo
+):
+  result = await integ_analytics_repo.get_item_type_avg_profit(4123213)
+
+  assert result == []
