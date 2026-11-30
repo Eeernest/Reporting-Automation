@@ -24,6 +24,7 @@ async def register_item(
     item_type=request.item_type,
     item_status=request.item_status,
     description=request.description,
+    value=request.value,
     execution_date=request.execution_date
   )
 
