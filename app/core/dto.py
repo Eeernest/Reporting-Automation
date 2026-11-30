@@ -1,6 +1,15 @@
+from decimal import Decimal
 from typing import TypedDict
 
-# Security Related
+# Analytics Related DTO
+
+class ItemTypeAvgProfit(TypedDict):
+  item_type: str
+  items_count: int
+  average_profit: Decimal | None = None
+
+
+# Security Related DTO
 
 class AccessTokenPayload(TypedDict):
   iss: str
