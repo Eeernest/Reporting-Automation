@@ -6,7 +6,7 @@ import pytest
 
 from app.core.config import settings
 from app.core.security import Security
-from app.core.security_types import AccessTokenPayload, RefreshTokenPayload
+from app.core.dto import AccessTokenPayload, RefreshTokenPayload
 
 # Unit
 
