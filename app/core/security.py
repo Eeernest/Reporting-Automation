@@ -9,7 +9,7 @@ from pwdlib import PasswordHash
 
 from app.core.config import settings
 import app.core.exceptions as e
-from app.core.security_types import AccessTokenPayload, RefreshTokenPayload
+from app.core.dto import AccessTokenPayload, RefreshTokenPayload
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="login")
 
