@@ -5,7 +5,9 @@ from app.enums.item_enum import ItemType
 
 # Responses
 
-class CalculateProjectProfitResponse(BaseModel):
+class GetProjectProfitResponse(BaseModel):
+  total_item_value: t.ResponseDecimal
+  total_expense_amount: t.ResponseDecimal
   profit: t.ResponseDecimal
 
 class GetItemTypeAverageProfitResponse(BaseModel):
