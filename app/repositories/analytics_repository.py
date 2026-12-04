@@ -13,19 +13,25 @@ class AnalyticsRepository:
   def __init__(self, session: AsyncSession):
     self.session = session
 
-  async def calculate_project_profit(
+  async def get_project_profit(
     self,
     project_id: int,
-  ) -> Decimal:
+  ) -> d.ProjectProfit:
     item_value_subq = (
       select(func.coalesce(func.sum(Item.value), Decimal("0.00")))
-      .where(Item.project_id == project_id)
+      .where(
+        Item.project_id == project_id,
+        Item.value.isnot(None)
+      )
       .scalar_subquery()
     )
 
     expense_amount_subq = (
       select(func.coalesce(func.sum(Expense.amount), Decimal("0.00")))
-      .where(Expense.project_id == project_id)
+      .where(
+        Expense.project_id == project_id,
+        Expense.amount.isnot(None)
+      )
       .scalar_subquery()
     )
 
@@ -38,7 +44,13 @@ class AnalyticsRepository:
 
     total_item_value, total_expense_amount = result.one()
 
-    return total_item_value - total_expense_amount
+    profit = total_item_value - total_expense_amount
+
+    return d.ProjectProfit(
+      total_item_value=total_item_value,
+      total_expense_amount=total_expense_amount,
+      profit=profit
+    )
 
   async def get_item_type_avg_profit(self, user_id: int) -> list[d.ItemTypeAvgProfit]:
     expense_cte = (
