@@ -14,7 +14,7 @@ authors = [
 
 dependencies = [
   "alembic>=1.13.0",
-  "fastapi=0.136.0",
+  "fastapi==0.136.0",
   "pydantic[email]>=2.13.1",
   "pydantic_settings>=2.14.1",
   "pydantic-extra-types[phonenumbers]>=2.10.0",
