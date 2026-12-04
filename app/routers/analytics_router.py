@@ -9,14 +9,14 @@ router = APIRouter()
 
 @router.get(
   "/projects/{project_id}/analytics",
-  response_model=s.CalculateProjectProfitResponse,
+  response_model=s.GetProjectProfitResponse,
   status_code=status.HTTP_200_OK
 )
-async def calculate_project_profit(
+async def get_project_profit(
   project: VerifiedProjectDep,
   service: AnalyticsServiceDep
 ):
-  return await service.calculate_project_profit(project_id=project.id)
+  return await service.get_project_profit(project_id=project.id)
 
 @router.get(
   "/analytics",
