@@ -47,3 +47,5 @@ class PolishNumber(PhoneNumber):
   phone_format = "E164"
 
 ValidMoney = Annotated[Decimal, Field(ge=0, max_digits=10, decimal_places=2)]
+
+ResponseDecimal = Annotated[Decimal, Field(max_digits=10, decimal_places=2)]
