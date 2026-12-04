@@ -3,6 +3,11 @@ from typing import TypedDict
 
 # Analytics Related DTO
 
+class ProjectProfit(TypedDict):
+  total_item_value: Decimal
+  total_expense_amount: Decimal
+  profit: Decimal
+
 class ItemTypeAvgProfit(TypedDict):
   item_type: str
   items_count: int
