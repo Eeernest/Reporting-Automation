@@ -16,6 +16,8 @@ async def test_calculate_project_profit_success(
   data = result.json()
 
   assert result.status_code == status.HTTP_200_OK
+  assert data["total_item_value"]
+  assert data["total_expense_amount"]
   assert data["profit"]
 
 
