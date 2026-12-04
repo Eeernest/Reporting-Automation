@@ -1,5 +1,3 @@
-from decimal import Decimal
-
 import pytest
 
 import app.core.dto as d
@@ -13,13 +11,19 @@ async def test_calculate_project_profit_success(
   unit_analytics_service,
   unit_project_obj
 ):
-  profit = Decimal("1232.32")
+  project_profit = d.ProjectProfit(
+    total_item_value=2400,
+    total_expense_amount=1000,
+    profit=1400
+  )
   
-  mock_analytics_repo.calculate_project_profit.return_value = profit
+  mock_analytics_repo.get_project_profit.return_value = project_profit
 
-  result = await unit_analytics_service.calculate_project_profit(unit_project_obj.id)
+  result = await unit_analytics_service.get_project_profit(unit_project_obj.id)
 
-  assert result["profit"] == profit
+  assert result["total_item_value"] == project_profit["total_item_value"]
+  assert result["total_expense_amount"] == project_profit["total_expense_amount"]
+  assert result["profit"] == project_profit["profit"]
 
 
 # get_item_type_avg_profit
