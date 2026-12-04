@@ -6,7 +6,7 @@ from typing import TypedDict
 class ItemTypeAvgProfit(TypedDict):
   item_type: str
   items_count: int
-  average_profit: Decimal | None = None
+  average_profit: Decimal
 
 
 # Security Related DTO
