@@ -13,7 +13,7 @@ class ItemStatusHistory(Base):
   id = Column(Integer, primary_key=True, index=True)
   item_id = Column(Integer, ForeignKey("items.id"), nullable=False, index=True)
   item_status = Column(String, nullable=False, index=True)
-  execution_date = Column(Date, nullable=False, default=date.today(), index=True)
+  execution_date = Column(Date, nullable=False, default=date.today, index=True)
   created_at = Column(DateTime, default=datetime.utcnow)
   updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
 
