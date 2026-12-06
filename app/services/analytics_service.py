@@ -12,3 +12,9 @@ class AnalyticsService:
 
   async def get_item_status_avg_profit(self, user_id: int) -> list[d.ItemTypeAvgProfit]:
     return await self.analytics_repo.get_item_type_avg_profit(user_id)
+
+  async def get_item_type_avg_status_duration(
+    self,
+    user_id: int
+  ) -> list[d.ItemTypeAvgStatusDuration]:
+    return await self.analytics_repo.get_item_type_avg_status_duration(user_id)
