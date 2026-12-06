@@ -70,7 +70,7 @@ async def integ_item_status_obj(integ_item_repo, integ_item_obj):
   return ItemStatusHistory(
     item_id=added_item_obj.id,
     item_status=added_item_obj.item_status,
-    execution_date = date.today()
+    execution_date = date(2026, 10, 11)
   )
 
 @pytest.fixture
@@ -85,7 +85,8 @@ async def registered_item_obj(
     item_type=integ_item_obj.item_type,
     item_status=integ_item_obj.item_status,
     value=integ_item_obj.value,
-    description=integ_item_obj.description
+    description=integ_item_obj.description,
+    execution_date=date(2026, 10, 11)
   )
 
 @pytest.fixture
@@ -99,8 +100,24 @@ async def commited_item_status_obj(
   await db_session.commit()
 
   return added_item_status_obj
-  
 
+@pytest.fixture
+async def commited_later_item_status_obj(
+  integ_item_service,
+  registered_item_obj
+):
+  changed_item_obj = await integ_item_service.change_item_status(
+    registered_item_obj,
+    ItemStatus.material_ordering,
+    date(2026, 10, 14)
+  )
+
+  all_status_histories = await integ_item_service.get_all_status_histories(
+    changed_item_obj.id
+  )
+
+  return all_status_histories[-1]
+  
 @pytest.fixture
 def unit_item_obj():
   return Item(
