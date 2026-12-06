@@ -1,3 +1,5 @@
+from decimal import Decimal
+
 import pytest
 
 import app.core.dto as d
@@ -60,6 +62,47 @@ async def test_get_item_type_avg_profit_return_empty_list_success(
   mock_analytics_repo.get_item_type_avg_profit.return_value = []
 
   result = await unit_analytics_service.get_item_status_avg_profit(mock_user_obj.id)
+
+  assert len(result) == 0
+  assert result == []
+
+
+# get_item_type_avg_status_duration
+
+@pytest.mark.anyio
+@pytest.mark.unit
+async def test_get_item_type_avg_status_duration_success(
+  mock_analytics_repo,
+  unit_analytics_service,
+  unit_item_obj,
+  mock_user_obj
+):
+  avg_duration = d.ItemTypeAvgStatusDuration(
+    item_type=unit_item_obj.item_type,
+    item_status=unit_item_obj.item_status,
+    average_status_duration=Decimal("3.00")
+  )
+
+  mock_analytics_repo.get_item_type_avg_status_duration.return_value = [avg_duration]
+
+  result = await unit_analytics_service.get_item_type_avg_status_duration(
+    mock_user_obj.id
+  )
+
+  assert len(result) == 1
+  assert result[0]["item_type"] == avg_duration["item_type"]
+  assert result[0]["item_status"] == avg_duration["item_status"]
+  assert result[0]["average_status_duration"] == avg_duration["average_status_duration"]
+
+@pytest.mark.anyio
+@pytest.mark.unit
+async def test_get_item_type_avg_status_duration_return_empty_list_success(
+  mock_analytics_repo,
+  unit_analytics_service
+):
+  mock_analytics_repo.get_item_type_avg_status_duration.return_value = []
+
+  result = await unit_analytics_service.get_item_type_avg_status_duration(12313)
 
   assert len(result) == 0
   assert result == []
