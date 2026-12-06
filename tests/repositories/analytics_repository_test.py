@@ -83,3 +83,36 @@ async def test_get_item_type_avg_profit_return_empty_list_success(
   result = await integ_analytics_repo.get_item_type_avg_profit(4123213)
 
   assert result == []
+
+
+# get_item_type_avg_status_duration
+
+@pytest.mark.anyio
+@pytest.mark.integration
+async def test_get_item_type_avg_status_duration_success(
+  integ_analytics_repo,
+  saved_user_obj,
+  registered_item_obj,
+  commited_item_status_obj,
+  commited_later_item_status_obj
+):
+  first_status = commited_item_status_obj
+  second_status = commited_later_item_status_obj
+  
+  result = await integ_analytics_repo.get_item_type_avg_status_duration(saved_user_obj.id)
+
+  duration = second_status.execution_date - first_status.execution_date
+
+  assert len(result) == 1
+  assert result[0]["item_type"] == registered_item_obj.item_type
+  assert result[0]["average_status_duration"] == Decimal(duration.days) / 1
+
+@pytest.mark.anyio
+@pytest.mark.integration
+async def test_get_item_type_avg_status_duration_return_empty_list_success(
+  integ_analytics_repo
+):
+  result = await integ_analytics_repo.get_item_type_avg_status_duration(13124)
+
+  assert len(result) == 0
+  assert result == []
