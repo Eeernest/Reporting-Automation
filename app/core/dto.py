@@ -13,6 +13,11 @@ class ItemTypeAvgProfit(TypedDict):
   items_count: int
   average_profit: Decimal
 
+class ItemTypeAvgStatusDuration(TypedDict):
+  item_type: str
+  item_status: str
+  average_status_duration: Decimal
+
 
 # Security Related DTO
 
