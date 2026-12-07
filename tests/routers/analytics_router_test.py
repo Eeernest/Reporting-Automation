@@ -25,7 +25,7 @@ async def test_calculate_project_profit_success(
 
 @pytest.mark.anyio
 @pytest.mark.integration
-async def test_get_item_type_average_profit_success(
+async def test_get_item_type_avg_profit_success(
   integ_analytics_router,
   integ_item_router,
   integ_expense_router,
@@ -55,7 +55,7 @@ async def test_get_item_type_average_profit_success(
     json=expense_request
   )
   
-  result = await integ_analytics_router.get("/analytics")
+  result = await integ_analytics_router.get("/analytics/item-type-avg-profit")
 
   data = result.json()
 
@@ -66,10 +66,10 @@ async def test_get_item_type_average_profit_success(
 
 @pytest.mark.anyio
 @pytest.mark.integration
-async def test_get_item_type_average_profit_return_empty_list_success(
+async def test_get_item_type_avg_profit_return_empty_list_success(
   integ_analytics_router
 ):
-  result = await integ_analytics_router.get("/analytics")
+  result = await integ_analytics_router.get("/analytics/item-type-avg-profit")
 
   data = result.json()
 
