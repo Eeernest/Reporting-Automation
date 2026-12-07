@@ -8,7 +8,7 @@ import app.schemas.analytics_schema as s
 router = APIRouter()
 
 @router.get(
-  "/projects/{project_id}/analytics",
+  "/projects/{project_id}/analytics/project-profit",
   response_model=s.GetProjectProfitResponse,
   status_code=status.HTTP_200_OK
 )
