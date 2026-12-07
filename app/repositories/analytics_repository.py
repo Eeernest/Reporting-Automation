@@ -1,3 +1,4 @@
+from datetime import date, timedelta
 from decimal import Decimal
 
 from sqlalchemy import func, select
@@ -53,6 +54,70 @@ class AnalyticsRepository:
       total_expense_amount=total_expense_amount,
       profit=profit
     )
+
+  async def get_prev_month_projects_profit(
+    self,
+    user_id: int
+  ) -> list[d.PrevMonthProjectProfit]:
+    today = date.today()
+    first_of_current_month = today.replace(day=1)
+    last_of_past_month = first_of_current_month - timedelta(days=1)
+    first_of_past_month = last_of_past_month.replace(day=1)
+    
+    item_cte = (
+      select(
+        Item.project_id,
+        func.sum(Item.value).label("summed_item_value")
+      )
+      .join(Project, Project.id == Item.project_id)
+      .where(
+        Project.user_id == user_id,
+        Item.value.isnot(None)
+      )
+      .group_by(
+        Item.project_id,
+      )
+      .cte("total_item_value")
+    )
+
+    expense_cte = (
+      select(
+        Expense.project_id,
+        func.sum(Expense.amount).label("summed_expense_amount")
+      )
+      .join(Project, Project.id == Expense.project_id)
+      .where(
+        Project.user_id == user_id,
+        Expense.amount.isnot(None)
+      )
+      .group_by(Expense.project_id)
+      .cte("total_expense_amount")
+    )
+
+    summed_item = func.coalesce(item_cte.c.summed_item_value, Decimal("0.00"))
+    summed_expense = func.coalesce(expense_cte.c.summed_expense_amount, Decimal("0.00"))
+
+    stmt = (
+      select(
+        Project.id,
+        Project.name,
+        summed_item.label("total_item_value"),
+        summed_expense.label("total_expense_amount"),
+        (summed_item - summed_expense).label("profit")
+      )
+      .outerjoin(item_cte, item_cte.c.project_id == Project.id)
+      .outerjoin(expense_cte, expense_cte.c.project_id == Project.id)
+      .where(
+        Project.user_id == user_id,
+        Project.act_end_date.isnot(None),
+        Project.act_end_date >= first_of_past_month,
+        Project.act_end_date <= last_of_past_month
+      )
+    )
+
+    result = await self.session.execute(stmt)
+
+    return list(result.mappings().all())
 
   async def get_item_type_avg_profit(self, user_id: int) -> list[d.ItemTypeAvgProfit]:
     expense_cte = (
