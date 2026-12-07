@@ -10,7 +10,7 @@ async def test_calculate_project_profit_success(
   registered_project_obj
 ):
   result = await integ_analytics_router.get(
-    f"/projects/{registered_project_obj.id}/analytics"
+    f"/projects/{registered_project_obj.id}/analytics/project-profit"
   )
 
   data = result.json()
