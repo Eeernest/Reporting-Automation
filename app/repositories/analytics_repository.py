@@ -67,7 +67,7 @@ class AnalyticsRepository:
         Expense.amount.isnot(None)
       )
       .group_by(Expense.item_id)
-      .cte("item_expense_summary")
+      .cte("expense_summary")
     )
 
     stmt = (
@@ -76,12 +76,8 @@ class AnalyticsRepository:
         func.count(Item.id).label("items_count"),
         func.avg(Item.value - expense_cte.c.summed_expenses).label("average_profit")
       )
-      .join(Project, Project.id == Item.project_id)
       .join(expense_cte, expense_cte.c.item_id == Item.id)
-      .where(
-        Project.user_id == user_id,
-        Item.value.isnot(None)
-      )
+      .where(Item.value.isnot(None))
       .group_by(Item.item_type)
     )
 
