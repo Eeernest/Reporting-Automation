@@ -1,3 +1,5 @@
+from datetime import date
+
 from fastapi import status
 import pytest
 
@@ -74,4 +76,48 @@ async def test_get_item_type_avg_profit_return_empty_list_success(
   data = result.json()
 
   assert result.status_code == status.HTTP_200_OK
+  assert data == []
+
+
+# get_item_type_avg_status_duration
+
+@pytest.mark.anyio
+@pytest.mark.integration
+async def test_get_item_type_avg_status_duration_success(
+  integ_analytics_router,
+  integ_item_router,
+  registered_project_obj,
+  registered_item_obj
+):
+  change_item_status_request = {
+    "item_status": "Production",
+    "execution_date": date(2026, 10, 15).isoformat()
+  }
+
+  await integ_item_router.patch(
+    f"/projects/{registered_project_obj.id}/items/{registered_item_obj.id}/status_history",
+    json=change_item_status_request
+  )
+
+  result = await integ_analytics_router.get("/analytics/item-type-avg-status-duration")
+
+  data = result.json()
+
+  assert result.status_code == status.HTTP_200_OK
+  assert len(data) == 1
+  assert data[0]["item_type"]
+  assert data[0]["item_status"]
+  assert data[0]["average_status_duration"]
+
+@pytest.mark.anyio
+@pytest.mark.integration
+async def test_get_item_type_avg_status_duration_return_empty_list_success(
+  integ_analytics_router
+):
+  result = await integ_analytics_router.get("/analytics/item-type-avg-status-duration")
+
+  data = result.json()
+
+  assert result.status_code == status.HTTP_200_OK
+  assert len(data) == 0
   assert data == []
