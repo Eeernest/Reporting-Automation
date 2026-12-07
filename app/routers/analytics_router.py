@@ -28,3 +28,14 @@ async def get_item_type_avg_profit(
   service: AnalyticsServiceDep
 ):
   return await service.get_item_status_avg_profit(user.id)
+
+@router.get(
+  "/analytics/item-type-avg-status-duration",
+  response_model=list[s.GetItemTypeAvgStatusDurationResponse],
+  status_code=status.HTTP_200_OK
+)
+async def get_item_type_avg_status_duration(
+  user: CurrentUserDep,
+  service: AnalyticsServiceDep
+):
+  return await service.get_item_type_avg_status_duration(user.id)
