@@ -14,3 +14,8 @@ class GetItemTypeAvgProfitResponse(BaseModel):
   item_type: ItemType | None
   items_count: int | None
   average_profit: t.ResponseDecimal | None
+
+class GetItemTypeAvgStatusDurationResponse(BaseModel):
+  item_type: ItemType
+  item_status: ItemStatus
+  average_status_duration: t.ResponseDecimal
