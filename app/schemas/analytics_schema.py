@@ -1,7 +1,7 @@
 from pydantic import BaseModel
 
 import app.core.types as t
-from app.enums.item_enum import ItemType
+from app.enums.item_enum import ItemStatus, ItemType
 
 # Responses
 
@@ -10,7 +10,7 @@ class GetProjectProfitResponse(BaseModel):
   total_expense_amount: t.ResponseDecimal
   profit: t.ResponseDecimal
 
-class GetItemTypeAverageProfitResponse(BaseModel):
+class GetItemTypeAvgProfitResponse(BaseModel):
   item_type: ItemType | None
   items_count: int | None
   average_profit: t.ResponseDecimal | None
