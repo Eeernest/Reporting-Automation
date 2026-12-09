@@ -10,6 +10,13 @@ class GetProjectProfitResponse(BaseModel):
   total_expense_amount: t.ResponseDecimal
   profit: t.ResponseDecimal
 
+class GetPrevMonthProjectsProfitResponse(BaseModel):
+  id: int
+  name: t.ValidProjectName
+  total_item_value: t.ResponseDecimal
+  total_expense_amount: t.ResponseDecimal
+  profit: t.ResponseDecimal
+
 class GetItemTypeAvgProfitResponse(BaseModel):
   item_type: ItemType | None
   items_count: int | None
