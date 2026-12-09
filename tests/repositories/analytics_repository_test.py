@@ -67,6 +67,9 @@ async def test_get_prev_month_projects_profit_success(
   registered_item_obj,
   registered_expense_obj
 ):
+  registered_item_obj.project_id = registered_prev_month_project_obj.id
+  registered_expense_obj.project_id = registered_prev_month_project_obj.id
+  
   result = await integ_analytics_repo.get_prev_month_projects_profit(
     registered_prev_month_project_obj.user_id
   )
@@ -88,6 +91,8 @@ async def test_get_prev_month_projects_profit_return_zero_success(
   registered_item_obj,
   registered_expense_obj
 ):
+  registered_item_obj.project_id = registered_prev_month_project_obj.id
+  registered_expense_obj.project_id = registered_prev_month_project_obj.id
   registered_item_obj.value = None
   registered_expense_obj.amount = None
 
@@ -99,11 +104,12 @@ async def test_get_prev_month_projects_profit_return_zero_success(
 
 @pytest.mark.anyio
 @pytest.mark.integration
-async def test_get_prev_month_projects_profit_return_zero_success(
+async def test_get_prev_month_projects_profit_return_negative_number_success(
   integ_analytics_repo,
   registered_prev_month_project_obj,
   registered_expense_obj
 ):
+  registered_expense_obj.project_id = registered_prev_month_project_obj.id
   registered_expense_obj.amount = Decimal("10000.00")
 
   result = await integ_analytics_repo.get_prev_month_projects_profit(
