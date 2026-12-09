@@ -23,6 +23,46 @@ async def test_calculate_project_profit_success(
   assert data["profit"]
 
 
+# get_prev_month_projects_profit
+
+@pytest.mark.anyio
+@pytest.mark.integration
+async def test_get_prev_month_projects_profit_success(
+  integ_analytics_router,
+  registered_prev_month_project_obj,
+  registered_item_obj,
+  registered_expense_obj
+):
+  registered_item_obj.project_id = registered_prev_month_project_obj.id
+  registered_expense_obj.project_id = registered_prev_month_project_obj.id
+
+  result = await integ_analytics_router.get("/analytics/prev-month-projects-profit")
+
+  data = result.json()
+
+  assert result.status_code == status.HTTP_200_OK
+  assert len(data) == 1
+  assert data[0]["id"]
+  assert data[0]["name"]
+  assert data[0]["total_item_value"]
+  assert data[0]["total_expense_amount"]
+  assert data[0]["profit"]
+
+# item and expense obj have project_id from project not from prev month
+@pytest.mark.anyio
+@pytest.mark.integration
+async def test_get_prev_month_projects_profit_return_empty_list_success(
+  integ_analytics_router
+):
+  result = await integ_analytics_router.get("/analytics/prev-month-projects-profit")
+
+  data = result.json()
+
+  assert result.status_code == status.HTTP_200_OK
+  assert len(data) == 0
+  assert data == []
+
+
 # get_item_status_average_profit
 
 @pytest.mark.anyio
