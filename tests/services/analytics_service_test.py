@@ -4,7 +4,7 @@ import pytest
 
 import app.core.dto as d
 
-# calculate_project_profit
+# get_project_profit
 
 @pytest.mark.anyio
 @pytest.mark.unit
@@ -26,6 +26,44 @@ async def test_calculate_project_profit_success(
   assert result["total_item_value"] == project_profit["total_item_value"]
   assert result["total_expense_amount"] == project_profit["total_expense_amount"]
   assert result["profit"] == project_profit["profit"]
+
+
+# get_prev_month_projecrs_profit
+
+@pytest.mark.anyio
+@pytest.mark.unit
+async def test_get_prev_month_projects_profit_success(
+  mock_analytics_repo,
+  unit_analytics_service,
+  mock_user_obj,
+):
+  project_profit = d.PrevMonthProjectProfit(
+    id=12313,    
+    name="test project",
+    total_item_value=2400,
+    total_expense_amount=1000,
+    profit=1400
+  )
+
+  mock_analytics_repo.get_prev_month_projects_profit.return_value = [project_profit]
+
+  result = await unit_analytics_service.get_prev_month_projects_profit(mock_user_obj.id)
+
+  assert len(result) == 1
+  assert result[0] == project_profit
+
+@pytest.mark.anyio
+@pytest.mark.unit
+async def test_get_prev_month_projects_profit_return_empty_list_success(
+  mock_analytics_repo,
+  unit_analytics_service
+):
+  mock_analytics_repo.get_prev_month_projects_profit.return_value = []
+
+  result = await unit_analytics_service.get_prev_month_projects_profit(123123)
+
+  assert len(result) == 0
+  assert result == []
 
 
 # get_item_type_avg_profit
