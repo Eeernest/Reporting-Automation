@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, timedelta
 from unittest.mock import AsyncMock
 
 from httpx import AsyncClient, ASGITransport
@@ -74,6 +74,16 @@ async def registered_project_obj(integ_project_service, integ_project_obj):
     client_id=integ_project_obj.client_id,
     name=integ_project_obj.name
   )
+
+@pytest.fixture
+async def registered_prev_month_project_obj(registered_project_obj):
+  today = date.today()
+  first_of_current_month = today.replace(day=1)
+  last_of_past_month = first_of_current_month - timedelta(days=1)
+
+  registered_project_obj.act_end_date = last_of_past_month
+
+  return registered_project_obj
 
 @pytest.fixture
 def unit_project_obj():
