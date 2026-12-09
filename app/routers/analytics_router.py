@@ -19,6 +19,17 @@ async def get_project_profit(
   return await service.get_project_profit(project_id=project.id)
 
 @router.get(
+    "/analytics/prev-month-projects-profit",
+    response_model=list[s.GetPrevMonthProjectsProfitResponse],
+    status_code=status.HTTP_200_OK
+)
+async def get_prev_month_projects_profit(
+  user: CurrentUserDep,
+  service: AnalyticsServiceDep
+):
+  return await service.get_prev_month_projects_profit(user.id)
+
+@router.get(
   "/analytics/item-type-avg-profit",
   response_model=list[s.GetItemTypeAvgProfitResponse],
   status_code=status.HTTP_200_OK
