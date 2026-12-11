@@ -64,23 +64,20 @@ async def test_get_project_profit_return_negative_number_success(
 async def test_get_prev_month_projects_profit_success(
   integ_analytics_repo,
   registered_prev_month_project_obj,
-  registered_item_obj,
-  registered_expense_obj
+  registered_prev_month_item_obj,
+  registered_prev_month_expense_obj
 ):
-  registered_item_obj.project_id = registered_prev_month_project_obj.id
-  registered_expense_obj.project_id = registered_prev_month_project_obj.id
-  
   result = await integ_analytics_repo.get_prev_month_projects_profit(
     registered_prev_month_project_obj.user_id
   )
 
-  profit = registered_item_obj.value - registered_expense_obj.amount
+  profit = registered_prev_month_item_obj.value - registered_prev_month_expense_obj.amount
 
   assert len(result) == 1
   assert result[0]["id"] == registered_prev_month_project_obj.id
   assert result[0]["name"] == registered_prev_month_project_obj.name
-  assert result[0]["total_item_value"] == registered_item_obj.value
-  assert result[0]["total_expense_amount"] == registered_expense_obj.amount
+  assert result[0]["total_item_value"] == registered_prev_month_item_obj.value
+  assert result[0]["total_expense_amount"] == registered_prev_month_expense_obj.amount
   assert result[0]["profit"] == profit
 
 @pytest.mark.anyio
@@ -88,13 +85,11 @@ async def test_get_prev_month_projects_profit_success(
 async def test_get_prev_month_projects_profit_return_zero_success(
   integ_analytics_repo,
   registered_prev_month_project_obj,
-  registered_item_obj,
-  registered_expense_obj
+  registered_prev_month_item_obj,
+  registered_prev_month_expense_obj
 ):
-  registered_item_obj.project_id = registered_prev_month_project_obj.id
-  registered_expense_obj.project_id = registered_prev_month_project_obj.id
-  registered_item_obj.value = None
-  registered_expense_obj.amount = None
+  registered_prev_month_item_obj.value = None
+  registered_prev_month_expense_obj.amount = None
 
   result = await integ_analytics_repo.get_prev_month_projects_profit(
     registered_prev_month_project_obj.user_id
@@ -107,10 +102,9 @@ async def test_get_prev_month_projects_profit_return_zero_success(
 async def test_get_prev_month_projects_profit_return_negative_number_success(
   integ_analytics_repo,
   registered_prev_month_project_obj,
-  registered_expense_obj
+  registered_prev_month_expense_obj
 ):
-  registered_expense_obj.project_id = registered_prev_month_project_obj.id
-  registered_expense_obj.amount = Decimal("10000.00")
+  registered_prev_month_expense_obj.amount = Decimal("10000.00")
 
   result = await integ_analytics_repo.get_prev_month_projects_profit(
     registered_prev_month_project_obj.user_id
