@@ -81,6 +81,19 @@ async def registered_expense_obj(integ_expense_service, integ_expense_obj):
   )
 
 @pytest.fixture
+async def registered_prev_month_expense_obj(
+  integ_expense_service,
+  integ_expense_obj,
+  registered_prev_month_project_obj
+):
+  return await integ_expense_service.register_expense(
+    project_id=registered_prev_month_project_obj.id,
+    item_id=integ_expense_obj.item_id,
+    expense_type=integ_expense_obj.expense_type,
+    amount=integ_expense_obj.amount
+  )
+
+@pytest.fixture
 def unit_expense_obj():
   return Expense(
     project_id=12,
