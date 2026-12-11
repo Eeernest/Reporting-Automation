@@ -101,7 +101,8 @@ async def registered_prev_month_item_obj(
     item_type=integ_item_obj.item_type,
     item_status=integ_item_obj.item_status,
     value=integ_item_obj.value,
-    description=integ_item_obj.description
+    description=integ_item_obj.description,
+    execution_date=date(2026, 10, 11)
   )
 
 
