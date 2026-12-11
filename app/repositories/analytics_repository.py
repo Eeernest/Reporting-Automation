@@ -187,6 +187,54 @@ class AnalyticsRepository:
 
     return list(result.mappings().all())
 
+  async def get_prev_month_avg_item_type_status_duration(
+    self,
+    user_id: int
+  ) -> list[d.ItemTypeAvgStatusDuration]:
+    dates = self._prev_month_dates()
+
+    next_date = func.lead(ItemStatusHistory.execution_date).over(
+      partition_by=ItemStatusHistory.item_id,
+      order_by=(ItemStatusHistory.execution_date, ItemStatusHistory.id)
+    )
+
+    status_duration = next_date - ItemStatusHistory.execution_date
+
+    duration_cte = (
+      select(
+        Item.item_type,
+        ItemStatusHistory.item_status,
+        status_duration.label("status_duration")
+      )
+      .join(Item, Item.id == ItemStatusHistory.item_id)
+      .join(Project, Project.id == Item.project_id)
+      .where(
+        Project.user_id == user_id,
+        Project.act_end_date.isnot(None),
+        Project.act_end_date >= dates["first_of_prev_month"],
+        Project.act_end_date <= dates["last_of_prev_month"]
+      )
+      .cte("item_status_duration")
+    )
+
+    stmt = (
+      select(
+        duration_cte.c.item_type,
+        duration_cte.c.item_status,
+        func.avg(duration_cte.c.status_duration).label("average_status_duration")
+      )
+      .where(duration_cte.c.status_duration.isnot(None))
+      .group_by(
+        duration_cte.c.item_type,
+        duration_cte.c.item_status,
+        duration_cte.c.status_duration.isnot(None)
+      )
+    )
+
+    result = await self.session.execute(stmt)
+
+    return list(result.mappings().all())
+
 
   # Helper Methods
 
