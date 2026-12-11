@@ -29,13 +29,8 @@ async def test_calculate_project_profit_success(
 @pytest.mark.integration
 async def test_get_prev_month_projects_profit_success(
   integ_analytics_router,
-  registered_prev_month_project_obj,
-  registered_item_obj,
-  registered_expense_obj
+  registered_prev_month_project_obj
 ):
-  registered_item_obj.project_id = registered_prev_month_project_obj.id
-  registered_expense_obj.project_id = registered_prev_month_project_obj.id
-
   result = await integ_analytics_router.get("/analytics/prev-month-projects-profit")
 
   data = result.json()
