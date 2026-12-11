@@ -156,3 +156,46 @@ async def test_get_item_type_avg_status_duration_return_empty_list_success(
   assert result.status_code == status.HTTP_200_OK
   assert len(data) == 0
   assert data == []
+
+
+# get_prev_month_avg_item_type_status_history
+
+@pytest.mark.anyio
+@pytest.mark.integration
+async def test_get_prev_month_avg_item_type_duration_success(
+  integ_analytics_router,
+  integ_item_service,
+  registered_prev_month_item_obj
+): 
+  await integ_item_service.change_item_status(
+    item_obj=registered_prev_month_item_obj,
+    item_status="Production",
+    execution_date=date(2026, 10, 15)
+  )
+
+  result = await integ_analytics_router.get(
+    "/analytics/prev-month-avg-item-type-status-duration"
+  )
+
+  data = result.json()
+
+  assert result.status_code == status.HTTP_200_OK
+  assert len(data) == 1
+  assert data[0]["item_type"]
+  assert data[0]["item_status"]
+  assert data[0]["average_status_duration"]  
+
+@pytest.mark.anyio
+@pytest.mark.integration
+async def test_get_prev_month_avg_item_type_duration_return_empty_list_success(
+  integ_analytics_router
+):
+  result = await integ_analytics_router.get(
+      "/analytics/prev-month-avg-item-type-status-duration"
+    )
+
+  data = result.json()
+
+  assert result.status_code == status.HTTP_200_OK
+  assert len(data) == 0
+  assert data == []
