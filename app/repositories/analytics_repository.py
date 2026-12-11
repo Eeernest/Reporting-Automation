@@ -10,6 +10,15 @@ from app.models.item_model import Item
 from app.models.item_status_history_model import ItemStatusHistory
 from app.models.project_model import Project
 
+# Global Variables
+
+_today = date.today()
+
+_first_of_current_month = _today.replace(day=1)
+_last_of_past_month = _first_of_current_month - timedelta(days=1)
+_first_of_past_month = _last_of_past_month.replace(day=1)
+
+
 class AnalyticsRepository:
   def __init__(self, session: AsyncSession):
     self.session = session
@@ -58,12 +67,7 @@ class AnalyticsRepository:
   async def get_prev_month_projects_profit(
     self,
     user_id: int
-  ) -> list[d.PrevMonthProjectProfit]:
-    today = date.today()
-    first_of_current_month = today.replace(day=1)
-    last_of_past_month = first_of_current_month - timedelta(days=1)
-    first_of_past_month = last_of_past_month.replace(day=1)
-    
+  ) -> list[d.PrevMonthProjectProfit]:    
     item_cte = (
       select(
         Item.project_id,
@@ -110,8 +114,8 @@ class AnalyticsRepository:
       .where(
         Project.user_id == user_id,
         Project.act_end_date.isnot(None),
-        Project.act_end_date >= first_of_past_month,
-        Project.act_end_date <= last_of_past_month
+        Project.act_end_date >= _first_of_past_month,
+        Project.act_end_date <= _last_of_past_month
       )
     )
 
