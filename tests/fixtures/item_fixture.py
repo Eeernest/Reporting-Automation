@@ -90,6 +90,22 @@ async def registered_item_obj(
   )
 
 @pytest.fixture
+async def registered_prev_month_item_obj(
+  integ_item_service,
+  integ_item_obj,
+  registered_prev_month_project_obj
+):
+  return await integ_item_service.register_item(
+    project_id=registered_prev_month_project_obj.id,
+    name=integ_item_obj.name,
+    item_type=integ_item_obj.item_type,
+    item_status=integ_item_obj.item_status,
+    value=integ_item_obj.value,
+    description=integ_item_obj.description
+  )
+
+
+@pytest.fixture
 async def commited_item_status_obj(
   db_session,
   integ_item_repo,
