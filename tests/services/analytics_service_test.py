@@ -150,7 +150,7 @@ async def test_get_item_type_avg_status_duration_return_empty_list_success(
 
 @pytest.mark.anyio
 @pytest.mark.unit
-async def test_prev_month_get_item_type_avg_status_duration_success(
+async def test_get_prev_month_avg_item_typestatus_duration_success(
   mock_analytics_repo,
   unit_analytics_service,
   unit_item_obj,
@@ -177,7 +177,7 @@ async def test_prev_month_get_item_type_avg_status_duration_success(
 
 @pytest.mark.anyio
 @pytest.mark.unit
-async def test_get_prev_month_item_type_avg_status_duration_return_empty_list_success(
+async def test_get_prev_month_avg_item_typestatus_duration_return_empty_list_success(
   mock_analytics_repo,
   unit_analytics_service
 ):
