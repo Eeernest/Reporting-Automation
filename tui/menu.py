@@ -1,11 +1,12 @@
 from textual import on
 from textual.app import App, ComposeResult
-from textual.containers import Vertical
+from textual.binding import Binding
+from textual.containers import Horizontal
 from textual.widgets import Button, Footer, Header, Label
 
 import tui.core.global_bindings as b
 from tui.core.navigation_mixin import NavigationMixin
-from tui.screens.user.user_menu_screen import UserScreen
+from tui.screens.user_menu_screen import UserScreen
 
 class MenuApp(App, NavigationMixin):
   # Setup
@@ -14,8 +15,8 @@ class MenuApp(App, NavigationMixin):
 
   BINDINGS = [
     b.QUIT,
-    b.UP,
-    b.DOWN
+    Binding("1", "select_first", "Select first", show=False),
+    Binding("2", "select_second", "Select second", show=False)
   ]
 
   SCREENS = {"user_menu": UserScreen}
@@ -24,17 +25,19 @@ class MenuApp(App, NavigationMixin):
 
   def compose(self) -> ComposeResult:
     yield Header()
-    with Vertical(id="menu-box"):
-      yield Label("Main menu", id="title")
-      yield Button("User", id="user-menu-btn")
-      yield Button("Client", id="client-menu-btn")
+    with Horizontal(id="menu-box"):
+      yield Button("[1] User", id="user-menu-btn")
+      yield Button("[2] Client", id="client-menu-btn")
     yield Footer()
 
 
   # Actions
 
-  def on_mount(self) -> None:
-    self.query_one("#user-menu-btn", Button).focus()
+  def action_select_first(self) -> None:
+    self.query_one("#user-menu-btn", Button).press()
+
+  def action_select_second(self) -> None:
+    self.query_one("#client-menu-btn", Button).press()
   
 
   # Widgets
