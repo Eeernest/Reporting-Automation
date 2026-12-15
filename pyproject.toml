@@ -31,6 +31,8 @@ dependencies = [
   "boto3>=1.43.36",
   "types-boto3-s3>=1.43.31",
   "moto[s3]>=5.2.2",
+  "textual==8.2.8",
+  "textual-dev==1.8.0"
 ]
 
 [project.optional-dependencies]
