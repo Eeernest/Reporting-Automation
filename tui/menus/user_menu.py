@@ -3,7 +3,7 @@ from textual.app import ComposeResult
 from textual.containers import Horizontal, Vertical
 from textual.widgets import Button, ContentSwitcher
 
-from tui.contents.register_user_content import RegisterUser
+from tui.features.register_user import RegisterUser
 import tui.core.global_bindings as b
 from tui.core.navigation_mixin import NavigationMixin
 
