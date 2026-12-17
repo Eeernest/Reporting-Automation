@@ -60,7 +60,7 @@ class MenuApp(App, NavigationMixin):
   # Widgets
 
   @on(Button.Pressed, ".top-nav-btn")
-  def jandle_top_nav(self, event: Button.Pressed) -> None:
+  def handle_top_nav(self, event: Button.Pressed) -> None:
     for button in self.query(".top-nav-btn"):
       button.remove_class("selected")
 
