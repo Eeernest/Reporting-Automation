@@ -1,9 +1,10 @@
 from textual import on
 from textual.app import ComposeResult
 from textual.containers import Horizontal, Vertical
-from textual.widgets import Button, ContentSwitcher
+from textual.widgets import Label, ListItem, ListView, Static
 
 from tui.features.register_user import RegisterUser
+from tui.features.starter_feature import StarterFeature
 import tui.core.global_bindings as b
 from tui.core.navigation_mixin import NavigationMixin
 
@@ -11,34 +12,42 @@ class UserMenu(Horizontal, NavigationMixin):
   # Setup
   
   BINDINGS = [
-    b.UP,
-    b.DOWN
+    b.QUIT,
   ]
 
   # Main Methods
 
   def compose(self) -> ComposeResult:
-    with Vertical(id="user-menu-box", classes="feature-list"):
-      yield Button("Register User", id="register-user-btn", classes="feature-btn")
-      yield Button("placeholder button", id="placeholder-btn", classes="feature-btn")
+    with Vertical(id="user-menu-list", classes="menu-list"):
+      yield ListView(
+        ListItem(Label("REGISTER USER"), id="register-user-item"),
+        ListItem(Label("PLACEHOLDER"), id="placeholder-item"),
+        id="user-feature-list"
+      )
 
-    with ContentSwitcher(id="user-content-switcher"):
-      yield RegisterUser(id="register-user-content")
+    with Vertical(id="feature"):
+      yield StarterFeature()
 
 
   # Actions
 
   def on_mount(self) -> None:
-    self.query_one("#register-user-btn", Button).focus()
+    self.query_one("#user-feature-list", ListView).focus()
 
 
   # Widgets
 
-  @on(Button.Pressed, "#register-user-btn")
-  def handle_register_user(self) -> None:
-    switcher = self.query_one("#user-content-switcher", ContentSwitcher)
-    switcher.current = "register-user-content"
+  @on(ListView.Selected, "#user-feature-list")
+  def open_selected_feature(self, event: ListView.Selected) -> None:
+    feature = self.query_one("#feature", Vertical)
 
-  # @on(Button.Pressed, "#back-btn")
-  # def handle_back(self) -> None:
-  #   self.app.pop_screen()
+    feature.remove_children()
+
+    if event.item.id == "register-user-item":
+      form = RegisterUser()
+      feature.mount(form)
+
+      self.call_after_refresh(lambda: form.query("Input").first().focus())
+
+    if event.item.id == "placeholder-item":
+      feature.mount(Static("WORK IN PROGRESS"))
