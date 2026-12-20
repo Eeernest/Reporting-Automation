@@ -46,6 +46,9 @@ Footer {
   text-style: bold;
 }
 
+
+
+
 .feature-list {
   border: heavy #005500;
   background: #000000;
@@ -74,4 +77,39 @@ Footer {
   background: #000000 !important;
   color: #00ff41 !important;
   text-style: bold;
+}
+
+ListView {
+  background: #000000;
+  tint: #000000;
+  height: auto;
+}
+
+.menu-list {
+  border: heavy #005500;
+  background: #000000;
+  padding: 1;
+  height: auto;
+  margin-bottom: 1;
+  width: 30%;
+}
+
+ListItem > Label {
+  border-left: heavy #000000;
+  background: #000000;
+  color: #00a800;
+  padding: 0 1 0 1;
+  margin-bottom: 1;
+  width: 1fr;
+  content-align: left middle;
+  text-align: left;
+  height: 1;
+}
+
+
+ListView > ListItem.-highlight > Label {
+  border-left: heavy #00ff41;
+  background: #000000;
+  color: #00ff41 !important;
+  text-style: bold !important;
 }
