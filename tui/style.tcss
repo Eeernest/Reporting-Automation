@@ -184,3 +184,15 @@ ListView:focus > ListItem.-highlight > Label {
   color: #000000;
   text-style: bold;
 }
+
+.response-label {
+  margin-top: 2;
+}
+
+.response-label.success {
+  color: #00ff41;
+}
+
+.response-label.error {
+  color: #ff3333;
+}
