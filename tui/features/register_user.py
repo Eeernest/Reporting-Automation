@@ -21,11 +21,11 @@ class RegisterUser(Vertical, NavigationMixin):
 
   def compose(self) -> ComposeResult:
     with Vertical(id="register-user-box", classes="feature-box"):
-      yield Label("Register user")
+      yield Label("Register user", classes="feature-label")
       yield Input(placeholder="USERNAME", id="username-input", classes="content-input")
       yield Input(placeholder="EMAIL", id="email-input", classes="content-input")
       yield Input(placeholder="PASSWORD", id="password-input", classes="content-input")
-      yield Button("REGISTER", id="regsiter_btn", classes="content-btn")
+      yield Button("> REGISTER <", id="regsiter_btn", classes="content-btn")
 
   def action_escape(self) -> None:
     menu_box = self.query("#user-menu-box").first()
