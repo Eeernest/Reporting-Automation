@@ -11,7 +11,9 @@ class RegisterUser(Vertical, NavigationMixin):
 
   BINDINGS = [
     b.QUIT,
-    b.ESCAPE
+    b.ESCAPE,
+    b.UP,
+    b.DOWN
   ]
 
 
