@@ -5,4 +5,4 @@ from textual.widgets import Label
 class StarterFeature(Center):
   def compose(self) -> ComposeResult:
     with Middle(classes="feature-box"):
-      yield Label("SELECT FEATURE FROM MENU ONE THE LEFT")
+      yield Label("SELECT FEATURE FROM MENU ONE THE LEFT", classes="feature-label")
