@@ -21,25 +21,38 @@ def custom_exc_handler(request: Request, exc: e.AppError):
 
   return JSONResponse(
     status_code=http_status,
-    content={"detail": exc.detail},
+    content={
+      "detail": exc.detail,
+      "errors": []
+    },
     headers=headers
   )
 
 def validation_exc_handler(request: Request, exc: RequestValidationError):
   error_list = []
+  summary_list = []
 
   for error in exc.errors():
+    type = error["type"]
+    field_name = str(error["loc"][-1]) if error["loc"] else "unknown"
+    msg = error["msg"]
+    
     error_list.append(
       {
-        "type": error["type"],
-        "field_name": str(error["loc"][-1]) if error["loc"] else "unknown",
-        "msg": error["msg"]
+        "type": type,
+        "field_name": field_name,
+        "msg": msg
       }
     )
 
+    summary_list.append(f"{field_name}: {msg}")
+
   return JSONResponse(
     status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
-    content={"detail": error_list}
+    content={
+      "detail": " | ".join(summary_list),
+      "errors": error_list
+    }
   )
 
 
