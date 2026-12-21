@@ -49,8 +49,8 @@ async def test_register_expense_for_project_credentials_validation_error(
   data = result.json()
 
   assert result.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
-  assert data["detail"][0]["field_name"] == "expense_type"
-  assert data["detail"][1]["field_name"] == "amount"
+  assert data["errors"][0]["field_name"] == "expense_type"
+  assert data["errors"][1]["field_name"] == "amount"
 
 
 # register_expense_for_item
@@ -101,8 +101,8 @@ async def test_register_expense_for_item_credentials_validation_error(
   data = result.json()
 
   assert result.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
-  assert data["detail"][0]["field_name"] == "expense_type"
-  assert data["detail"][1]["field_name"] == "amount"
+  assert data["errors"][0]["field_name"] == "expense_type"
+  assert data["errors"][1]["field_name"] == "amount"
 
 
 # update_expense_for_project
@@ -148,8 +148,8 @@ async def test_udpate_expense_for_project_invalid_credentials_validation_error(
   data = result.json()
 
   assert result.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
-  assert data["detail"][0]["field_name"] == "expense_type"
-  assert data["detail"][1]["field_name"] == "amount"
+  assert data["errors"][0]["field_name"] == "expense_type"
+  assert data["errors"][1]["field_name"] == "amount"
 
 @pytest.mark.anyio
 @pytest.mark.integration
@@ -217,8 +217,8 @@ async def test_udpate_expense_for_item_invalid_credentials_validation_error(
   data = result.json()
 
   assert result.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
-  assert data["detail"][0]["field_name"] == "expense_type"
-  assert data["detail"][1]["field_name"] == "amount"
+  assert data["errors"][0]["field_name"] == "expense_type"
+  assert data["errors"][1]["field_name"] == "amount"
 
 @pytest.mark.anyio
 @pytest.mark.integration
