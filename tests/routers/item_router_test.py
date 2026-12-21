@@ -53,11 +53,11 @@ async def test_register_item_credentials_validation_error(
   data = result.json()
 
   assert result.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
-  assert data["detail"][0]["field_name"] == "name"
-  assert data["detail"][1]["field_name"] == "item_type"
-  assert data["detail"][2]["field_name"] == "item_status"
-  assert data["detail"][3]["field_name"] == "value"
-  assert data["detail"][4]["field_name"] == "description"
+  assert data["errors"][0]["field_name"] == "name"
+  assert data["errors"][1]["field_name"] == "item_type"
+  assert data["errors"][2]["field_name"] == "item_status"
+  assert data["errors"][3]["field_name"] == "value"
+  assert data["errors"][4]["field_name"] == "description"
 
 
 # get_item
@@ -221,10 +221,10 @@ async def test_update_item_invalid_credentials_error(
   data = result.json()
 
   assert result.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
-  assert data["detail"][0]["field_name"] == "name"
-  assert data["detail"][1]["field_name"] == "item_type"
-  assert data["detail"][2]["field_name"] == "value"
-  assert data["detail"][3]["field_name"] == "description"
+  assert data["errors"][0]["field_name"] == "name"
+  assert data["errors"][1]["field_name"] == "item_type"
+  assert data["errors"][2]["field_name"] == "value"
+  assert data["errors"][3]["field_name"] == "description"
 
 @pytest.mark.anyio
 @pytest.mark.integration
