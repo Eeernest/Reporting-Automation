@@ -3,6 +3,7 @@ from textual.app import ComposeResult
 from textual.containers import Horizontal, Vertical
 from textual.widgets import Label, ListItem, ListView, Static
 
+from tui.features.login import Login
 from tui.features.register_user import RegisterUser
 from tui.features.starter_feature import StarterFeature
 import tui.core.global_bindings as b
@@ -21,6 +22,7 @@ class UserMenu(Horizontal, NavigationMixin):
     with Vertical(id="user-menu-list", classes="menu-list"):
       yield ListView(
         ListItem(Label("REGISTER USER"), id="register-user-item"),
+        ListItem(Label("LOGIN"), id="login-item"),
         ListItem(Label("PLACEHOLDER"), id="placeholder-item"),
         id="user-feature-list"
       )
@@ -45,6 +47,12 @@ class UserMenu(Horizontal, NavigationMixin):
 
     if event.item.id == "register-user-item":
       form = RegisterUser()
+      feature.mount(form)
+
+      self.call_after_refresh(lambda: form.query("Input").first().focus())
+
+    if event.item.id == "login-item":
+      form = Login()
       feature.mount(form)
 
       self.call_after_refresh(lambda: form.query("Input").first().focus())
