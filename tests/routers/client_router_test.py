@@ -43,10 +43,10 @@ async def test_register_client_credentials_validation_error(integ_client_router)
   data = result.json()
 
   assert result.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
-  assert data["detail"][0]["field_name"] == "name"
-  assert data["detail"][1]["field_name"] == "phone_number"
-  assert data["detail"][2]["field_name"] == "email"
-  assert data["detail"][3]["field_name"] == "notes"
+  assert data["errors"][0]["field_name"] == "name"
+  assert data["errors"][1]["field_name"] == "phone_number"
+  assert data["errors"][2]["field_name"] == "email"
+  assert data["errors"][3]["field_name"] == "notes"
 
 @pytest.mark.anyio
 @pytest.mark.integration
@@ -111,10 +111,10 @@ async def test_update_client_credentials_validation_error(
   data = result.json()
 
   assert result.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
-  assert data["detail"][0]["field_name"] == "name"
-  assert data["detail"][1]["field_name"] == "email"
-  assert data["detail"][2]["field_name"] == "phone_number"
-  assert data["detail"][3]["field_name"] == "notes"
+  assert data["errors"][0]["field_name"] == "name"
+  assert data["errors"][1]["field_name"] == "email"
+  assert data["errors"][2]["field_name"] == "phone_number"
+  assert data["errors"][3]["field_name"] == "notes"
 
   @pytest.mark.anyio
   @pytest.mark.integration
