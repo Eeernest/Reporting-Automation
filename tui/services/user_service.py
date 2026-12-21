@@ -28,7 +28,7 @@ async def register_user(username: str, email: str, password: str) -> ApiResult:
     return ApiResult(
       ok=False,
       status=err.response.status_code,
-      detail=err.response.text
+      detail=err.response.json().get("detail", err.response.text)
     )
 
   except RequestError as err:
