@@ -35,8 +35,8 @@ async def test_register_user_credentials_validation_error(integ_user_router):
   data = result.json()
 
   assert result.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
-  assert data["detail"][0]["field_name"] == "username"
-  assert data["detail"][1]["field_name"] == "email"
+  assert data["errors"][0]["field_name"] == "username"
+  assert data["errors"][1]["field_name"] == "email"
 
 @pytest.mark.anyio
 @pytest.mark.integration
