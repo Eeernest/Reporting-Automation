@@ -45,7 +45,7 @@ async def logout_credentials_error(integ_auth_router):
   data = result.json()
 
   assert result.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
-  assert data["detail"][0]["field_name"] == "refresh_token"
+  assert data["errors"][0]["field_name"] == "refresh_token"
 
 @pytest.mark.anyio
 @pytest.mark.integration
@@ -84,4 +84,4 @@ async def test_refresh_credentials_error(integ_auth_router):
   data = result.json()
 
   assert result.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
-  assert data["detail"][0]["field_name"] == "refresh_token"
+  assert data["errors"][0]["field_name"] == "refresh_token"
