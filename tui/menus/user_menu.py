@@ -20,6 +20,7 @@ class UserMenu(Horizontal, NavigationMixin):
 
   def compose(self) -> ComposeResult:
     with Vertical(id="user-menu-list", classes="menu-list"):
+      yield Label("USER MENU", classes="menu-label")
       yield ListView(
         ListItem(Label("REGISTER USER"), id="register-user-item"),
         ListItem(Label("LOGIN"), id="login-item"),
