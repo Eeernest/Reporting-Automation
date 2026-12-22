@@ -5,7 +5,7 @@ from textual.widgets import Button, Input, Label
 
 import tui.core.global_bindings as b
 from tui.core.navigation_mixin import NavigationMixin
-import tui.services.user_service as service
+import tui.geteways.user_geteway as geteway
 
 class RegisterUser(Vertical, NavigationMixin):
   # Setup
@@ -65,7 +65,7 @@ class RegisterUser(Vertical, NavigationMixin):
 
   @work(exclusive=True)
   async def register_user_worker(self, username: str, email: str, password: str) -> None:
-    result = await service.register_user(username, email, password)
+    result = await geteway.register_user(username, email, password)
     status = self.query_one("#response-label", Label)
 
     if not result.ok:
