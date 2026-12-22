@@ -30,7 +30,7 @@ Footer {
 
 
 .top-nav {
-  border: none;
+  border: heavy #15422e;
   background: #03090c;
   height: auto;
   width: 100%;
@@ -113,7 +113,7 @@ ListView:focus > ListItem.-highlight > Label {
   width: 100%;
   text-align: center;
   margin-bottom: 2;
-  background: #040d0a;
+  background: #03090c;
   color: #05b669;
 }
 
@@ -121,7 +121,7 @@ ListView:focus > ListItem.-highlight > Label {
   border: none;
   border-left: heavy #03090c;
   background: #03090c !important;
-  background-tint: #040d0a;
+  background-tint: #03090c;
   color: #05b669;
   padding: 0 1 0 2;
   margin-bottom: 2;
@@ -141,7 +141,7 @@ ListView:focus > ListItem.-highlight > Label {
 }
 
 .content-input:blur {
-  color: #7cf5b8;
+  color: #05b669;
   text-style: bold;
 }
 
