@@ -1,24 +1,37 @@
+/*
+tło: #040d0a
+ramki nieaktywne: #1b4d3e
+tekst główny: #4ea885
+fokus: #88ffcc
+*/
+
+
+
+
+
 * {
-  background: #000000;
-  color: #00a800;
+  background: #03090c;
+  color: #05b669;
 }
 
 Header {
-  background: #000000;
-  color: #00ff41;
+  background: #03090c;
+  color: #4ea885;
   text-style: bold;
   margin-bottom: 1;
 }
 
 Footer {
-  background: #000000;
-  color: #00a800;
+  background: #03090c;
+  color: #4ea885;
   dock: bottom;
 }
 
+
+
 .top-nav {
-  border: heavy #005500;
-  background: #000000;
+  border: none;
+  background: #03090c;
   height: auto;
   width: 100%;
   padding: 0 1;
@@ -27,8 +40,8 @@ Footer {
 
 .top-nav-btn {
   border: none;
-  background: #000000;
-  color: #00a800;
+  background: #03090c;
+  color: #05b669;
   min-width: 0;
   width: auto;
   height: 1;
@@ -41,53 +54,22 @@ Footer {
 .top-nav-btn.-active,
 .top-nav-btn.selected {
   border: none;
-  background: #00ff41 !important;
-  color: #000000 !important;
+  background: #15422e !important;
+  color: #7cf5b8 !important;
   text-style: bold;
 }
 
 
-
-
-.feature-list {
-  border: heavy #005500;
-  background: #000000;
-  padding: 1;
-  height: auto;
-  margin-bottom: 1;
-  width: 30%;
-}
-
-.feature-btn {
-  border: none;
-  border-left: heavy #000000;
-  background: #000000;
-  color: #00a800;
-  width: 1fr;
-  content-align: left middle;
-  text-align: left;
-  margin-bottom: 1;
-  padding: 0 1 0 0;
-}
-
-.feature-btn:hover,
-.feature-btn:focus,
-.feature-btn.-active {
-  border-left: heavy #00ff41;
-  background: #000000 !important;
-  color: #00ff41 !important;
-  text-style: bold;
-}
 
 ListView {
-  background: #000000;
-  tint: #000000;
+  background: #03090c;
+  tint: #03090c;
   height: auto;
 }
 
 .menu-list {
-  border: heavy #005500;
-  background: #000000;
+  border: heavy #15422e;
+  background: #03090c;
   padding: 1;
   height: 99%;
   margin-bottom: 1;
@@ -96,9 +78,9 @@ ListView {
 }
 
 ListItem > Label {
-  border-left: heavy #000000;
-  background: #000000;
-  color: #00a800;
+  border-left: heavy #03090c;
+  background: #03090c;
+  color: #05b669;
   padding: 0 1 0 1;
   margin-bottom: 1;
   width: 1fr;
@@ -109,17 +91,17 @@ ListItem > Label {
 
 
 ListView:focus > ListItem.-highlight > Label {
-  border-left: heavy #00ff41;
-  background: #000000;
-  color: #00ff41 !important;
+  border-left: heavy #7cf5b8;
+  background: #03090c;
+  color: #7cf5b8 !important;
   text-style: bold !important;
 }
 
 
 
 .feature-box {
-  border: heavy #005500;
-  background: #000000;
+  border: heavy #15422e;
+  background: #03090c;
   padding: 1;
   height: 1fr;
   width: 1fr;
@@ -131,16 +113,16 @@ ListView:focus > ListItem.-highlight > Label {
   width: 100%;
   text-align: center;
   margin-bottom: 2;
-  background: #000000;
-  color: #00ff41;
+  background: #040d0a;
+  color: #05b669;
 }
 
 .content-input {
   border: none;
-  border-left: heavy #000000;
-  background: #000000 !important;
-  background-tint: #000000;
-  color: #00a800;
+  border-left: heavy #03090c;
+  background: #03090c !important;
+  background-tint: #040d0a;
+  color: #05b669;
   padding: 0 1 0 2;
   margin-bottom: 2;
   width: 1fr;
@@ -151,22 +133,22 @@ ListView:focus > ListItem.-highlight > Label {
 
 .content-input:focus {
   border: none;
-  border-left: heavy #00ff41;
-  background: #000000 !important;
-  background-tint: #000000;
-  color: #00ff41;
+  border-left: heavy #7cf5b8;
+  background: #03090c !important;
+  background-tint: #03090c;
+  color: #7cf5b8;
   text-style: bold;
 }
 
 .content-input:blur {
-  color: #00a800;
+  color: #7cf5b8;
   text-style: bold;
 }
 
 .content-btn {
   border: none;
-  background: #000000;
-  color: #00a800;
+  background: #03090c;
+  color: #05b669;
   min-width: 0;
   width: auto;
   height: 1;
@@ -181,22 +163,24 @@ ListView:focus > ListItem.-highlight > Label {
 .content-btn:focus,
 .content-btn.-active {
   border: none;
-  background: #00ff41;
-  color: #000000;
+  background: #15422e;
+  color: #88ffcc;
   text-style: bold;
 }
 
 .response-label {
   border: none;
-  border-left: heavy #000000;
+  border-left: heavy #03090c;
   padding: 0 1 0 2;
   margin-top: 2;
 }
 
 .response-label.success {
-  color: #00ff41;
+  color: #88ffcc;
+  text-style: bold;
 }
 
 .response-label.error {
-  color: #ff3333;
+  color: #55a899;
+  text-style: bold;
 }
