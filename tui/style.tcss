@@ -61,6 +61,14 @@ Footer {
 
 
 
+.menu-label {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 2;
+  background: #03090c;
+  color: #05b669;
+}
+
 ListView {
   background: #03090c;
   tint: #03090c;
@@ -82,7 +90,7 @@ ListItem > Label {
   background: #03090c;
   color: #05b669;
   padding: 0 1 0 1;
-  margin-bottom: 1;
+  margin-bottom: 2;
   width: 1fr;
   content-align: left middle;
   text-align: left;
