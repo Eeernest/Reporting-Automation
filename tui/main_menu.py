@@ -44,9 +44,6 @@ class MainMenu(App, NavigationMixin):
     for button in self.query("#top-nav Button"):
       button.can_focus = False
 
-    for menu in self.query(".menu-list"):
-      menu.border_title = 'MENU'
-
     self.query_one("#user-menu-btn").add_class("selected")
 
   def action_select_first(self) -> None:
