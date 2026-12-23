@@ -7,7 +7,7 @@ from tui.core.api_response import ApiResponse
 def parse_request_error(err_response: Request) -> ApiResponse:
   return ApiResponse(
     ok=False,
-    status=0,
+    status=None,
     detail=f"connection error: {err_response}"
   )
 
