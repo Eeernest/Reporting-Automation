@@ -7,7 +7,7 @@ from textual.widgets import Button, Footer, Header
 import tui.core.global_bindings as b
 from tui.core.navigation_mixin import NavigationMixin
 from tui.menus.client_menu import ClientFeature
-from tui.menus.user_menu import UserMenu
+from tui.menus.account_menu import AccountMenu
 
 class MainMenu(App, NavigationMixin):
   # Setup
@@ -28,12 +28,12 @@ class MainMenu(App, NavigationMixin):
     yield Header()
 
     with Horizontal(id="top-nav", classes="top-nav"):
-      yield Button("[1] USER", id="user-menu-btn", classes="top-nav-btn")
+      yield Button("[1] ACCOUNT", id="acc-menu-btn", classes="top-nav-btn")
       yield Button("[2] CLIENT", id="client-menu-btn", classes="top-nav-btn")
 
     with Horizontal(id="main-workspace", classes="main-workspace"):
       with Container(id="menu", classes="menu"):
-        yield UserMenu()
+        yield AccountMenu()
 
     yield Footer()
 
@@ -44,10 +44,10 @@ class MainMenu(App, NavigationMixin):
     for button in self.query("#top-nav Button"):
       button.can_focus = False
 
-    self.query_one("#user-menu-btn").add_class("selected")
+    self.query_one("#acc-menu-btn").add_class("selected")
 
   def action_select_first(self) -> None:
-    self.query_one("#user-menu-btn", Button).press()
+    self.query_one("#acc-menu-btn", Button).press()
 
   def action_select_second(self) -> None:
     self.query_one("#client-menu-btn", Button).press()
@@ -62,11 +62,11 @@ class MainMenu(App, NavigationMixin):
 
     event.button.add_class("selected")
 
-  @on(Button.Pressed, "#user-menu-btn")
+  @on(Button.Pressed, "#acc-menu-btn")
   def open_user_menu(self) -> None:
     menu = self.query_one("#menu", Container)
     menu.remove_children()
-    menu.mount(UserMenu())
+    menu.mount(AccountMenu())
 
   @on(Button.Pressed, "#client-menu-btn")
   def open_client_menu(self) -> None:
