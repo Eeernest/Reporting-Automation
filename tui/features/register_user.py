@@ -65,20 +65,17 @@ class RegisterUser(Vertical, NavigationMixin):
 
   @work(exclusive=True)
   async def register_user_worker(self, username: str, email: str, password: str) -> None:
-    result = await geteway.register_user(username, email, password)
-    status = self.query_one("#response-label", Label)
+    response = await geteway.register_user(username, email, password)
+    response_label = self.query_one("#response-label", Label)
 
-    if not result.ok:
-      prefix = f"[{result.status}]" if result.status else ""
+    if not response.ok:
+      response_label.add_class("error")
+      response_label.update(f"{response.detail}")
 
-      status.add_class("error")
-      status.update(f"{prefix}{result.detail}")
       return
 
     for input in self.query(Input):
       input.value = ""
 
-    data = result.data
-
-    status.add_class("success")
-    status.update(f"{result.status} Registered {data.get('username')}")
+    response_label.add_class("success")
+    response_label.update(f"{response.detail}")
