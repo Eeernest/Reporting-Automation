@@ -49,6 +49,8 @@ class Logout(Vertical, NavigationMixin):
   @work(exclusive=True)
   async def logout_worker(self) -> None:
     response = await geteway.logout()
+
+    auth_status_label = self.app.query_one("#auth-status-label", Label)
     response_label = self.query_one("#response-label", Label)
 
     if not response.ok:
@@ -56,6 +58,9 @@ class Logout(Vertical, NavigationMixin):
       response_label.update(f"{response.detail}")
 
       return
+
+    auth_status_label.add_class("logged-out")
+    auth_status_label.update("LOGGED OUT")
 
     response_label.add_class("success")
     response_label.update(f"{response.detail}")
