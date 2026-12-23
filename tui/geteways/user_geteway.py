@@ -19,10 +19,13 @@ async def register_user(username: str, email: str, password: str) -> ApiResponse
       response = await c.post("/users", json=payload)
       response.raise_for_status()
 
+      username = response.json().get("username")
+
       return ApiResponse(
         ok=True,
         status=response.status_code,
-        data=response.json()
+        data=response.json(),
+        detail=f"{username} REGISTERED"
       )
 
   except RequestError as err:
