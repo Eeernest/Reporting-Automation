@@ -2,7 +2,7 @@ from textual import on
 from textual.app import App, ComposeResult
 from textual.binding import Binding
 from textual.containers import Container, Horizontal
-from textual.widgets import Button, Footer, Header
+from textual.widgets import Button, Footer, Header, Label
 
 import tui.core.global_bindings as b
 from tui.core.navigation_mixin import NavigationMixin
@@ -30,6 +30,7 @@ class MainMenu(App, NavigationMixin):
     with Horizontal(id="top-nav", classes="top-nav"):
       yield Button("[1] ACCOUNT", id="acc-menu-btn", classes="top-nav-btn")
       yield Button("[2] CLIENT", id="client-menu-btn", classes="top-nav-btn")
+      yield Label("", id="auth-status-label", classes="auth-status-label")
 
     with Horizontal(id="main-workspace", classes="main-workspace"):
       with Container(id="menu", classes="menu"):
