@@ -63,6 +63,8 @@ class Login(Vertical, NavigationMixin):
   @work(exclusive=True)
   async def login_worker(self, username: str, password: str) -> None:
     response = await geteway.login(username, password)
+    
+    auth_status_label = self.app.query_one("#auth-status-label", Label)
     response_label = self.query_one("#response-label", Label)
 
     if not response.ok:
@@ -73,6 +75,10 @@ class Login(Vertical, NavigationMixin):
 
     for input in self.query(Input):
       input.value = ""
+
+    
+    auth_status_label.add_class("logged-in")
+    auth_status_label.update("LOGGED IN")
 
     response_label.add_class("success")
     response_label.update("LOGGED IN")
