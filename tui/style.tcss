@@ -59,6 +59,32 @@ Footer {
   text-style: bold;
 }
 
+.auth-status-label.logged-in {
+  border: none;
+  background: #15422e;
+  color: #7cf5b8;
+  min-width: 0;
+  width: 16;
+  height: 1;
+  padding: 0 2;
+  margin-right: 1;
+  dock: right;
+  text-align: center;
+}
+
+.auth-status-label.logged-out {
+  border: none;
+  background: #15422e;
+  color: #7cf5b8;
+  min-width: 0;
+  width: 16;
+  height: 1;
+  padding: 0 2;
+  margin-right: 1;
+  dock: right;
+  text-align: center;
+}
+
 
 
 .menu-label {
