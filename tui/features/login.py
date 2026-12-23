@@ -5,7 +5,7 @@ from textual.widgets import Button, Input, Label
 
 import tui.core.global_bindings as b
 from tui.core.navigation_mixin import NavigationMixin
-import tui.services.user_service as service
+import tui.geteways.auth_geteway as geteway
 
 class Login(Vertical, NavigationMixin):
   # Setup
@@ -62,18 +62,17 @@ class Login(Vertical, NavigationMixin):
 
   @work(exclusive=True)
   async def login_worker(self, username: str, password: str) -> None:
-    response = await service.login(username, password)
+    response = await geteway.login(username, password)
     response_label = self.query_one("#response-label", Label)
 
     if not response.ok:
-      prefix = f"[{response.status}]" if response.status else ""
-
       response_label.add_class("error")
-      response_label.update(f"{prefix} {response.detail}")
+      response_label.update(f"{response.detail}")
+
       return
 
     for input in self.query(Input):
       input.value = ""
 
     response_label.add_class("success")
-    response_label.update(f"{response.status} LOGGED IN")
+    response_label.update("LOGGED IN")
