@@ -61,6 +61,8 @@ async def logout() -> ApiResponse:
       response = await c.post("/logout", json=request)
       response.raise_for_status()
 
+      token.clear_tokens()
+
       return ApiResponse(
         ok=True,
         status=response.status_code,
@@ -72,9 +74,6 @@ async def logout() -> ApiResponse:
 
   except HTTPStatusError as err:
     return err_parser.parse_http_status_error(err.response)
-
-  finally:
-    token.clear_tokens()
 
     
 
