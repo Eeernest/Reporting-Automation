@@ -5,7 +5,7 @@ from textual.widgets import Button, Label
 
 import tui.core.global_bindings as b
 from tui.core.navigation_mixin import NavigationMixin
-import tui.services.user_service as service
+import tui.geteways.auth_geteway as geteway
 
 class Logout(Vertical, NavigationMixin):
   # Setup
@@ -48,16 +48,14 @@ class Logout(Vertical, NavigationMixin):
 
   @work(exclusive=True)
   async def logout_worker(self) -> None:
-    response = await service.logout()
+    response = await geteway.logout()
     response_label = self.query_one("#response-label", Label)
 
     if not response.ok:
-      prefix = f"[{response.status}]" if response.status else ""
-
       response_label.add_class("error")
-      response_label.update(f"{prefix} {response.detail}")
+      response_label.update(f"{response.detail}")
 
       return
 
     response_label.add_class("success")
-    response_label.update(f"{response.status} LOGGED OUT")
+    response_label.update(f"{response.detail}")
