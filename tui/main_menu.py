@@ -7,7 +7,7 @@ from textual.widgets import Button, Footer, Header, Label
 import tui.core.global_bindings as b
 from tui.core.navigation_mixin import NavigationMixin
 import tui.core.token_storage as token
-from tui.menus.client_menu import ClientFeature
+from tui.menus.client_menu import ClientMenu
 from tui.menus.account_menu import AccountMenu
 
 class MainMenu(App, NavigationMixin):
@@ -76,7 +76,7 @@ class MainMenu(App, NavigationMixin):
   def open_client_menu(self) -> None:
     menu = self.query_one("#menu", Container)
     menu.remove_children()
-    menu.mount(ClientFeature())
+    menu.mount(ClientMenu())
 
 
   # Helper methods
