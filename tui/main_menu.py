@@ -6,6 +6,7 @@ from textual.widgets import Button, Footer, Header, Label
 
 import tui.core.global_bindings as b
 from tui.core.navigation_mixin import NavigationMixin
+import tui.core.token_storage as token
 from tui.menus.client_menu import ClientFeature
 from tui.menus.account_menu import AccountMenu
 
@@ -47,6 +48,8 @@ class MainMenu(App, NavigationMixin):
 
     self.query_one("#acc-menu-btn").add_class("selected")
 
+    self.set_auth_status()
+
   def action_select_first(self) -> None:
     self.query_one("#acc-menu-btn", Button).press()
 
@@ -74,6 +77,22 @@ class MainMenu(App, NavigationMixin):
     menu = self.query_one("#menu", Container)
     menu.remove_children()
     menu.mount(ClientFeature())
+
+
+  # Helper methods
+
+  def set_auth_status(self) -> None:
+    auth_status_label = self.query_one("#auth-status-label", Label)
+
+    saved_tokens = token.load_tokens()
+
+    if saved_tokens:
+      auth_status_label.add_class("logged-in")
+      auth_status_label.update("LOGGED IN")
+
+    if not saved_tokens:
+      auth_status_label.add_class("logged-out")
+      auth_status_label.update("LOGGED OUT")
     
 
 if __name__ == "__main__":
