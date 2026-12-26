@@ -10,7 +10,6 @@ class Project(Base):
   __tablename__ = "projects"
 
   id = Column(Integer, primary_key=True, index=True)
-  user_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
   client_id = Column(Integer, ForeignKey("clients.id"), nullable=False, index=True)
   name = Column(String, nullable=False)
   location = Column(String)
@@ -26,4 +25,3 @@ class Project(Base):
   client = Relationship("Client", back_populates="client_projects")
   project_expense = Relationship("Expense", back_populates="project", cascade="all, delete-orphan")
   project_item = Relationship("Item", back_populates="project", cascade="all, delete-orphan")
-  user = Relationship("User", back_populates="user_project")
