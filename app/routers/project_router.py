@@ -1,7 +1,6 @@
 from fastapi import APIRouter, status
 
 from app.dependencies.client_dependency import VerifiedClientDep
-from app.dependencies.permit_dependency import CurrentUserDep
 from app.dependencies.project_dependency import ProjectServiceDep, VerifiedProjectDep
 import app.schemas.project_schema as s
 
@@ -26,6 +25,22 @@ async def register_project(
     act_end_date=request.act_end_date
   )
 
+@router.get(
+  "/clients/{client_id}/projects/{project_id}",
+  response_model=s.GetProjectResposne,
+  status_code=status.HTTP_200_OK
+)
+async def get_project(
+  project_id: int,
+  client: VerifiedClientDep,
+  service: ProjectServiceDep
+):
+  return await service.get_project(
+    project_id=project_id,
+    client_id=client.id,
+    user_id=client.user_id,
+  )
+
 # @router.patch(
 #   "/clients/{client_id}/projects/{project_id}",
 #   response_model=s.UpdateProjectResponse,
@@ -47,22 +62,6 @@ async def register_project(
 # )
 # async def delete_project(project: VerifiedProjectDep, service: ProjectServiceDep):
 #   return await service.delete_project(project)
-
-# @router.get(
-#   "/clients/{client_id}/projects/{project_id}",
-#   response_model=s.GetProjectResposne,
-#   status_code=status.HTTP_200_OK
-# )
-# async def get_project(
-#   project_id: int,
-#   client: VerifiedClientDep,
-#   service: ProjectServiceDep
-# ):
-#   return await service.get_project(
-#     project_id=project_id,
-#     user_id=client.user_id,
-#     client_id=client.id
-#   )
 
 # @router.get(
 #   "/clients/{client_id}/projects",
