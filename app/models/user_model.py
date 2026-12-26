@@ -32,4 +32,3 @@ class User(Base):
   # Relationships
 
   user_clients = Relationship("Client", back_populates="user", cascade="all, delete-orphan")
-  user_project = Relationship("Project", back_populates="user", cascade="all, delete-orphan")
