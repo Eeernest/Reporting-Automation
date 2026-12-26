@@ -39,6 +39,9 @@ class ProjectService:
 
     return added_project_obj
 
+  async def get_project(self, project_id: int, client_id: int, user_id: int) -> Project:
+    return await self._get_project_or_raise(project_id, client_id, user_id)
+
   async def update_project(
     self,
     project_obj: Project,
@@ -69,14 +72,10 @@ class ProjectService:
   async def _get_project_or_raise(
     self,
     project_id: int,
-    user_id: int,
-    client_id: int
+    client_id: int,
+    user_id: int
   ) -> Project:
-    project_obj = await self.project_repo.get_by_id_and_owner(
-      project_id,
-      user_id,
-      client_id
-    )
+    project_obj = await self.project_repo.get_by_id_for_user(project_id, client_id, user_id)
 
     if not project_obj:
       raise e.ProjectNotFoundError()
