@@ -26,13 +26,11 @@ class UpdateProjectRequest(BaseModel):
 
 class RegisterProjectResponse(BaseModel):
   id: int
-  user_id: int
   client_id: int
   name: t.ValidProjectName
 
 class UpdateProjectResponse(BaseModel):
   id: int
-  user_id: int
   client_id: int
   name: t.ValidProjectName | None = None
   location: t.ValidProjectLocation | None = None
@@ -43,7 +41,6 @@ class UpdateProjectResponse(BaseModel):
 
 class GetProjectResposne(BaseModel):
   id: int
-  user_id: int
   client_id: int
   name: t.ValidProjectName
   description: t.ValidProjectDescription | None
