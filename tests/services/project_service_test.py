@@ -85,6 +85,41 @@ async def test_register_client_database_integrity_error(
   assert exc.value.detail == e.DatabaseIntegrityError.detail
 
 
+# get_by_id_for_user
+
+@pytest.mark.anyio
+@pytest.mark.unit
+async def test_get_by_id_for_user_success(
+  mock_project_repo,
+  unit_project_service,
+  unit_project_obj,
+  unit_client_obj
+):
+  mock_project_repo.get_by_id_for_user.return_value = unit_project_obj
+
+  result = await unit_project_service.get_project(
+    unit_project_obj.id,
+    unit_client_obj.id,
+    unit_client_obj.user_id
+  )
+
+  assert result == unit_project_obj
+
+@pytest.mark.anyio
+@pytest.mark.unit
+async def test_get_by_id_for_user_project_not_found_error(
+  mock_project_repo,
+  unit_project_service,
+):
+  mock_project_repo.get_by_id_for_user.return_value = None
+
+  with pytest.raises(e.ProjectNotFoundError) as exc:
+    await unit_project_service.get_project(1311, 1323, 33122)
+
+  assert isinstance(exc.value, e.ProjectNotFoundError)
+  assert exc.value.detail == e.ProjectNotFoundError.detail
+
+
 # update_project
 
 @pytest.mark.anyio
@@ -175,38 +210,6 @@ async def test_delete_project_database_inegrity_error(
   assert exc.value.detail == e.DatabaseIntegrityError.detail
 
 
-# # get_project
-
-# @pytest.mark.anyio
-# @pytest.mark.unit
-# async def test_get_project_success(
-#   mock_project_repo,
-#   unit_project_service,
-#   unit_project_obj
-# ):
-#   mock_project_repo.get_by_id_and_owner.return_value = unit_project_obj
-
-#   result = await unit_project_service.get_project(
-#     unit_project_obj.id,
-#     unit_project_obj.user_id,
-#     unit_project_obj.client_id
-#   )
-
-#   assert result == unit_project_obj
-
-# @pytest.mark.anyio
-# @pytest.mark.unit
-# async def test_get_project_return_none_success(
-#   mock_project_repo,
-#   unit_project_service,
-# ):
-#   mock_project_repo.get_by_id_and_owner.return_value = None
-
-#   with pytest.raises(e.ProjectNotFoundError) as exc:
-#     await unit_project_service.get_project(1311, 132, 33122)
-
-#   assert isinstance(exc.value, e.ProjectNotFoundError)
-#   assert exc.value.detail == e.ProjectNotFoundError.detail
 
 
 # # get_all_projects
