@@ -10,28 +10,29 @@ async def test_add_project(integ_project_repo, integ_project_obj):
   assert result.id
   assert result == integ_project_obj
 
-# # get_by_id_for_client_and_user
+# get_by_id_for_user
 
-# @pytest.mark.anyio
-# @pytest.mark.integration
-# async def test_get_by_id_for_client_and_user_success(
-#   integ_project_repo,
-#   registered_project_obj
-# ):
-#   result = await integ_project_repo.get_by_id_for_client_and_user(
-#     registered_project_obj.id,
-#     registered_project_obj.user_id,
-#     registered_project_obj.client_id
-#   )
+@pytest.mark.anyio
+@pytest.mark.integration
+async def test_get_by_id_for_client_and_user_success(
+  integ_project_repo,
+  registered_project_obj,
+  registered_client_obj
+):
+  result = await integ_project_repo.get_by_id_for_user(
+    registered_project_obj.id,
+    registered_project_obj.client_id,
+    registered_client_obj.user_id
+  )
 
-#   assert result == registered_project_obj
+  assert result == registered_project_obj
 
-# @pytest.mark.anyio
-# @pytest.mark.integration
-# async def test_get_by_id_and_owner_none_success(integ_project_repo):
-#   result = await integ_project_repo.get_by_id_and_owner(123, 1234, 42)
+@pytest.mark.anyio
+@pytest.mark.integration
+async def test_get_by_id_and_owner_none_success(integ_project_repo):
+  result = await integ_project_repo.get_by_id_for_user(123, 1234, 42)
 
-#   assert result == None
+  assert result == None
 
 
 # # get_all_by_owner
