@@ -17,7 +17,6 @@ class ProjectService:
 
   async def register_project(
     self,
-    user_id: int,
     client_id: int,
     name: str,
     location: str | None = None,
@@ -26,7 +25,6 @@ class ProjectService:
     act_end_date: date | None = None
   ) -> Project:
     project_obj = Project(
-      user_id=user_id,
       client_id=client_id,
       name=name,
       location=location,
@@ -35,7 +33,7 @@ class ProjectService:
       act_end_date=act_end_date
     )
 
-    added_project_obj = await self._add_project_or_raise(project_obj)
+    added_project_obj = await self._create_project_or_raise(project_obj)
 
     await self._commit_project_or_raise(added_project_obj)
 
@@ -57,11 +55,11 @@ class ProjectService:
 
     await self._commit_project_or_raise(project_obj=None)
 
-  async def get_project(self, project_id: int, user_id: int, client_id: int) -> Project:
-    return await self._get_project_or_raise(project_id, user_id, client_id)
+  # async def get_project(self, project_id: int, user_id: int, client_id: int) -> Project:
+  #   return await self._get_project_or_raise(project_id, user_id, client_id)
 
-  async def get_all_projects(self, user_id: int, client_id: int) -> list[Project]:
-    return await self.project_repo.get_all_by_owner(user_id, client_id)
+  # async def get_all_projects(self, user_id: int, client_id: int) -> list[Project]:
+  #   return await self.project_repo.get_all_by_owner(user_id, client_id)
 
 
   # Helper Methods
@@ -88,9 +86,9 @@ class ProjectService:
 
   # project_repo and session
 
-  async def _add_project_or_raise(self, project_obj: Project) -> Project:
+  async def _create_project_or_raise(self, project_obj: Project) -> Project:
     try:
-      return await self.project_repo.add_project(project_obj)
+      return await self.project_repo.create_project(project_obj)
 
     except IntegrityError as exc:
       await self.session.rollback()
