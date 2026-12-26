@@ -5,7 +5,6 @@ from httpx import AsyncClient, ASGITransport
 import pytest
 
 from app.dependencies.client_dependency import get_verified_client
-from app.dependencies.permit_dependency import get_current_user
 from app.dependencies.project_dependency import get_project_service
 from app.main import app
 from app.models.project_model import Project
@@ -25,10 +24,8 @@ def integ_project_service(integ_project_repo, db_session):
 @pytest.fixture
 async def integ_project_router(
   integ_project_service,
-  saved_user_obj,
   registered_client_obj
 ):
-  app.dependency_overrides[get_current_user] = lambda: saved_user_obj
   app.dependency_overrides[get_verified_client] = lambda: registered_client_obj
   app.dependency_overrides[get_project_service] = lambda: integ_project_service
 
@@ -56,10 +53,9 @@ def unit_project_service(mock_project_repo, mock_project_session):
 # Object
 
 @pytest.fixture
-def integ_project_obj(saved_user_obj, registered_client_obj):
+def integ_project_obj(registered_client_obj):
   return Project(
     client_id=registered_client_obj.id,
-    user_id=saved_user_obj.id,
     name="project name",
     location="location 123",
     description="Description",
@@ -70,7 +66,6 @@ def integ_project_obj(saved_user_obj, registered_client_obj):
 @pytest.fixture
 async def registered_project_obj(integ_project_service, integ_project_obj):
   return await integ_project_service.register_project(
-    user_id=integ_project_obj.user_id,
     client_id=integ_project_obj.client_id,
     name=integ_project_obj.name
   )
@@ -87,7 +82,6 @@ async def registered_prev_month_project_obj(
   integ_project_obj.act_end_date = last_of_past_month
 
   return await integ_project_service.register_project(
-    user_id=integ_project_obj.user_id,
     client_id=integ_project_obj.client_id,
     name=integ_project_obj.name,
     act_end_date=integ_project_obj.act_end_date
@@ -98,7 +92,6 @@ def unit_project_obj():
   return Project(
     id=11,
     client_id=12,
-    user_id=13,
     name="project name",
     location="location 123",
     description="Description",
