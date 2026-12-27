@@ -49,7 +49,7 @@ async def get_project(
   status_code=status.HTTP_200_OK
 )
 async def list_projects(client: VerifiedClientDep, service: ProjectServiceDep):
-  return await service.list_projects(client_id=client.id, user_id=client.user_id)
+  return await service.list_projects(client_id=client.id)
 
 @router.patch(
   "/clients/{client_id}/projects/{project_id}",
