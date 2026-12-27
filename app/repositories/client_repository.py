@@ -15,10 +15,7 @@ class ClientRepository:
 
     return client_obj
 
-  async def delete_client(self, client_obj: Client) -> None:
-    await self.session.delete(client_obj)
-
-  async def get_by_id_and_owner(self, client_id: int, user_id: int) -> Client | None:
+  async def get_by_id_for_user(self, client_id: int, user_id: int) -> Client | None:
     stmt = (
       select(Client)
       .where(
@@ -42,3 +39,6 @@ class ClientRepository:
     result = await self.session.execute(stmt)
 
     return list(result.scalars().all())
+
+  async def delete_client(self, client_obj: Client) -> None:
+    await self.session.delete(client_obj)
