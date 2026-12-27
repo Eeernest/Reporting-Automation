@@ -37,7 +37,7 @@ class ItemRepository:
     return result.scalar_one_or_none()
 
 
-  async def list_items(self, project_id: int) -> list[Item]:
+  async def list_items_for_user(self, project_id: int) -> list[Item]:
     stmt = (
       select(Item)
       .where(Item.project_id == project_id)

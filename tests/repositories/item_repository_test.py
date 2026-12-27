@@ -36,18 +36,16 @@ async def test_get_by_id_and_owner_return_none_success(integ_item_repo):
   assert result == None
 
 
-# get_all_by_owner
+# lsit_items_for_user
 
 @pytest.mark.anyio
 @pytest.mark.integration
-async def test_get_all_by_owner_success(
+async def test_list_items_for_user_success(
   integ_item_repo,
   registered_item_obj,
-  registered_project_obj
 ):
-  result = await integ_item_repo.get_all_by_owner(
-    registered_item_obj.project_id,
-    registered_project_obj.user_id
+  result = await integ_item_repo.list_items_for_user(
+    registered_item_obj.project_id
   )
 
   assert len(result) == 1
@@ -55,8 +53,8 @@ async def test_get_all_by_owner_success(
 
 @pytest.mark.anyio
 @pytest.mark.integration
-async def test_get_all_by_owner_return_empty_list_success(integ_item_repo):
-  result = await integ_item_repo.get_all_by_owner(44, 65)
+async def test_list_itmes_for_user_return_empty_list_success(integ_item_repo):
+  result = await integ_item_repo.list_items_for_user(44)
 
   assert len(result) == 0
   assert result == []
