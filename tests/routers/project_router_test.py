@@ -80,6 +80,40 @@ async def test_get_project_not_found_error(integ_project_router):
   assert data["detail"] == e.ProjectNotFoundError.detail
 
 
+# list_projects
+
+@pytest.mark.anyio
+@pytest.mark.integration
+async def test_list_projects_success(integ_project_router, registered_client_obj):
+  request = {"name": "test project"}
+    
+  await integ_project_router.post(
+    f"/clients/{registered_client_obj.id}/projects",
+    json=request
+  )
+
+  result = await integ_project_router.get(f"/clients/{registered_client_obj.id}/projects")
+
+  data = result.json()
+
+  assert result.status_code == status.HTTP_200_OK
+  assert len(data) == 1
+  assert data[0]["id"]
+  assert data[0]["client_id"]
+  assert data[0]["name"]
+
+@pytest.mark.anyio
+@pytest.mark.integration
+async def test_list_projects_return_empty_list_success(integ_project_router):
+  result = await integ_project_router.get(f"/clients/{55}/projects")
+
+  data = result.json()
+
+  assert result.status_code == status.HTTP_200_OK
+  assert len(data) == 0
+  assert data == []
+
+
 # update_project
 
 @pytest.mark.anyio
@@ -122,52 +156,17 @@ async def test_update_project_no_field_provided_error(
   assert data["detail"] == e.NoFieldProvidedError.detail
 
 
-# # delete_project
+# delete_project
 
-# @pytest.mark.anyio
-# @pytest.mark.integration
-# async def test_delete_project(
-#   integ_project_router,
-#   registered_project_obj,
-#   registered_client_obj
-# ):
-#   result = await integ_project_router.delete(
-#     f"clients/{registered_client_obj.id}/projects/{registered_project_obj.id}"
-#   )
+@pytest.mark.anyio
+@pytest.mark.integration
+async def test_delete_project(
+  integ_project_router,
+  registered_project_obj,
+  registered_client_obj
+):
+  result = await integ_project_router.delete(
+    f"clients/{registered_client_obj.id}/projects/{registered_project_obj.id}"
+  )
 
-#   assert result.status_code == status.HTTP_204_NO_CONTENT
-
-
-# # get_all_projects
-
-# @pytest.mark.anyio
-# @pytest.mark.integration
-# async def test_get_all_projects_success(integ_project_router, registered_client_obj):
-#   request = {"name": "test project"}
-    
-#   saved_project = await integ_project_router.post(
-#     f"/clients/{registered_client_obj.id}/projects",
-#     json=request
-#   )
-
-#   result = await integ_project_router.get(f"/clients/{registered_client_obj.id}/projects")
-
-#   data = result.json()
-
-#   assert result.status_code == status.HTTP_200_OK
-#   assert len(data) == 1
-#   assert data[0]["id"]
-#   assert data[0]["user_id"]
-#   assert data[0]["client_id"]
-#   assert data[0]["name"]
-
-# @pytest.mark.anyio
-# @pytest.mark.integration
-# async def test_get_all_projects_return_empty_list_success(integ_project_router):
-#   result = await integ_project_router.get(f"/clients/{55}/projects")
-
-#   data = result.json()
-
-#   assert result.status_code == status.HTTP_200_OK
-#   assert len(data) == 0
-#   assert data == []
+  assert result.status_code == status.HTTP_204_NO_CONTENT
