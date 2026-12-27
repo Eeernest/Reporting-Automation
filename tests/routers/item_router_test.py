@@ -94,11 +94,14 @@ async def test_get_item_not_found_error(integ_item_router):
   assert data["detail"] == e.ItemNotFoundError.detail
 
 
-# get_all_items
+# list_items
 
 @pytest.mark.anyio
 @pytest.mark.integration
-async def test_get_all_items_success(integ_item_router, registered_project_obj):
+async def test_list_items_success(integ_item_router, registered_project_obj):
+  client = registered_project_obj.client_id
+  project = registered_project_obj.id
+  
   request = {
   "name": "test item",
   "item_type": "Wardrobe",
@@ -107,11 +110,13 @@ async def test_get_all_items_success(integ_item_router, registered_project_obj):
   }
 
   saved_item = await integ_item_router.post(
-    f"/projects/{registered_project_obj.id}/items",
+    f"/projects/{project}/items",
     json=request
   )
 
-  result = await integ_item_router.get(f"/projects/{registered_project_obj.id}/items")
+  result = await integ_item_router.get(
+    f"/clients/{client}/projects/{project}/items"
+  )
 
   data = result.json()
 
@@ -126,7 +131,7 @@ async def test_get_all_items_success(integ_item_router, registered_project_obj):
 @pytest.mark.anyio
 @pytest.mark.integration
 async def test_get_all_items_return_empty_success(integ_item_router):
-  result = await integ_item_router.get(f"/projects/{55}/items")
+  result = await integ_item_router.get(f"/clients/{1231}/projects/{55}/items")
 
   data = result.json()
 
