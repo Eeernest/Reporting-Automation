@@ -43,6 +43,14 @@ async def get_project(
     user_id=user.id,
   )
 
+@router.get(
+  "/clients/{client_id}/projects",
+  response_model=list[s.GetProjectResposne],
+  status_code=status.HTTP_200_OK
+)
+async def list_projects(client: VerifiedClientDep, service: ProjectServiceDep):
+  return await service.list_projects(client_id=client.id, user_id=client.user_id)
+
 @router.patch(
   "/clients/{client_id}/projects/{project_id}",
   response_model=s.UpdateProjectResponse,
@@ -64,11 +72,3 @@ async def update_project(
 )
 async def delete_project(project: VerifiedProjectDep, service: ProjectServiceDep):
   return await service.delete_project(project)
-
-# @router.get(
-#   "/clients/{client_id}/projects",
-#   response_model=list[s.GetProjectResposne],
-#   status_code=status.HTTP_200_OK
-# )
-# async def get_all_projects(client: VerifiedClientDep, service: ProjectServiceDep):
-#   return await service.get_all_projects(user_id=client.user_id, client_id=client.id)
