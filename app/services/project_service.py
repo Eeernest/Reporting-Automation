@@ -42,8 +42,8 @@ class ProjectService:
   async def get_project(self, project_id: int, client_id: int, user_id: int) -> Project:
     return await self._get_project_or_raise(project_id, client_id, user_id)
 
-  async def list_projects(self, client_id: int, user_id: int) -> list[Project]:
-    return await self.project_repo.list_projects_for_user(client_id, user_id)
+  async def list_projects(self, client_id: int) -> list[Project]:
+    return await self.project_repo.list_projects_for_user(client_id)
 
   async def update_project(
     self,
