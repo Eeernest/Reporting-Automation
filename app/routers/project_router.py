@@ -1,6 +1,7 @@
 from fastapi import APIRouter, status
 
 from app.dependencies.client_dependency import VerifiedClientDep
+from app.dependencies.permit_dependency import CurrentUserDep
 from app.dependencies.project_dependency import ProjectServiceDep, VerifiedProjectDep
 import app.schemas.project_schema as s
 
@@ -32,13 +33,14 @@ async def register_project(
 )
 async def get_project(
   project_id: int,
-  client: VerifiedClientDep,
+  client_id: int,
+  user: CurrentUserDep,
   service: ProjectServiceDep
 ):
   return await service.get_project(
     project_id=project_id,
-    client_id=client.id,
-    user_id=client.user_id,
+    client_id=client_id,
+    user_id=user.id,
   )
 
 # @router.patch(
