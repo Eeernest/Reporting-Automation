@@ -15,7 +15,7 @@ async def test_register_client_succness(
   unit_client_service,
   unit_client_obj
 ):
-  mock_client_repo.add_client.return_value = unit_client_obj
+  mock_client_repo.create_client.return_value = unit_client_obj
   mock_client_session.commit.return_value = None
 
   result = await unit_client_service.register_client(
@@ -35,7 +35,7 @@ async def test_register_client_name_error(
   unit_client_service,
   unit_client_obj
 ):
-  mock_client_repo.add_client.side_effect = IntegrityError(
+  mock_client_repo.create_client.side_effect = IntegrityError(
     "stmt",
     "params",
     "user_client_name"
@@ -60,7 +60,7 @@ async def test_register_client_email_error(
   unit_client_service,
   unit_client_obj
 ):
-  mock_client_repo.add_client.side_effect = IntegrityError(
+  mock_client_repo.create_client.side_effect = IntegrityError(
     "stmt",
     "params",
     "user_client_email"
@@ -85,7 +85,7 @@ async def test_register_client_phone_number_error(
   unit_client_service,
   unit_client_obj
 ):
-  mock_client_repo.add_client.side_effect = IntegrityError(
+  mock_client_repo.create_client.side_effect = IntegrityError(
     "stmt",
     "params",
     "user_client_phone_number"
@@ -110,7 +110,7 @@ async def test_register_client_database_error(
   unit_client_service,
   unit_client_obj
 ):
-  mock_client_repo.add_client.side_effect = IntegrityError(
+  mock_client_repo.create_client.side_effect = IntegrityError(
     "stmt",
     "params",
     "unknown"
