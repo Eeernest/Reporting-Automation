@@ -44,12 +44,12 @@ async def get_item(
   )
 
 @router.get(
-  "/projects/{project_id}/items",
+  "/clients/{client_id}/projects/{project_id}/items",
   response_model=list[s.GetItemResponse],
   status_code=status.HTTP_200_OK
 )
-async def get_all_items(project: VerifiedProjectDep, service: ItemServiceDep):
-  return await service.get_all_items(project_id=project.id, user_id=project.user_id)
+async def list_items(project: VerifiedProjectDep, service: ItemServiceDep):
+  return await service.list_items(project_id=project.id)
 
 @router.patch(
   "/projects/{project_id}/items/{item_id}/status_history",
