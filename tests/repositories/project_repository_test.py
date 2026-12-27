@@ -41,12 +41,10 @@ async def test_get_by_id_and_owner_none_success(integ_project_repo):
 @pytest.mark.integration
 async def test_list_projects_for_user_success(
   integ_project_repo,
-  registered_project_obj,
-  registered_client_obj
+  registered_project_obj
 ):
   result = await integ_project_repo.list_projects_for_user(
     registered_project_obj.client_id,
-    registered_client_obj.user_id
   )
 
   assert len(result) == 1
@@ -55,7 +53,7 @@ async def test_list_projects_for_user_success(
 @pytest.mark.anyio
 @pytest.mark.integration
 async def test_list_projects_for_user_empty_list_success(integ_project_repo):
-  result = await integ_project_repo.list_projects_for_user(13, 21)
+  result = await integ_project_repo.list_projects_for_user(3123)
 
   assert len(result) == 0
   assert result == []
