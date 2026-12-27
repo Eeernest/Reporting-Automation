@@ -9,7 +9,7 @@ class ClientRepository:
 
   # Main Methods
 
-  async def add_client(self, client_obj: Client) -> Client:
+  async def create_client(self, client_obj: Client) -> Client:
     self.session.add(client_obj)
     await self.session.flush()
 
