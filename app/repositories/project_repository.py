@@ -39,14 +39,10 @@ class ProjectRepository:
 
     return result.scalar_one_or_none()
 
-  async def list_projects_for_user(self, client_id: int, user_id: int) -> list[Project]:
+  async def list_projects_for_user(self, client_id: int) -> list[Project]:
     stmt = (
       select(Project)
-      .join(Client, Client.id == Project.client_id)
-      .where(
-        Client.id == client_id,
-        Client.user_id == user_id
-      )
+      .where(Project.client_id == client_id)
     )
 
     result = await self.session.execute(stmt)
