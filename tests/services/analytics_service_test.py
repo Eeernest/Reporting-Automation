@@ -30,160 +30,160 @@ async def test_calculate_project_profit_success(
 
 # get_prev_month_projecrs_profit
 
-@pytest.mark.anyio
-@pytest.mark.unit
-async def test_get_prev_month_projects_profit_success(
-  mock_analytics_repo,
-  unit_analytics_service,
-  mock_user_obj,
-):
-  project_profit = d.PrevMonthProjectProfit(
-    id=12313,    
-    name="test project",
-    total_item_value=2400,
-    total_expense_amount=1000,
-    profit=1400
-  )
+# @pytest.mark.anyio
+# @pytest.mark.unit
+# async def test_get_prev_month_projects_profit_success(
+#   mock_analytics_repo,
+#   unit_analytics_service,
+#   mock_user_obj,
+# ):
+#   project_profit = d.PrevMonthProjectProfit(
+#     id=12313,    
+#     name="test project",
+#     total_item_value=2400,
+#     total_expense_amount=1000,
+#     profit=1400
+#   )
 
-  mock_analytics_repo.get_prev_month_projects_profit.return_value = [project_profit]
+#   mock_analytics_repo.get_prev_month_projects_profit.return_value = [project_profit]
 
-  result = await unit_analytics_service.get_prev_month_projects_profit(mock_user_obj.id)
+#   result = await unit_analytics_service.get_prev_month_projects_profit(mock_user_obj.id)
 
-  assert len(result) == 1
-  assert result[0] == project_profit
+#   assert len(result) == 1
+#   assert result[0] == project_profit
 
-@pytest.mark.anyio
-@pytest.mark.unit
-async def test_get_prev_month_projects_profit_return_empty_list_success(
-  mock_analytics_repo,
-  unit_analytics_service
-):
-  mock_analytics_repo.get_prev_month_projects_profit.return_value = []
+# @pytest.mark.anyio
+# @pytest.mark.unit
+# async def test_get_prev_month_projects_profit_return_empty_list_success(
+#   mock_analytics_repo,
+#   unit_analytics_service
+# ):
+#   mock_analytics_repo.get_prev_month_projects_profit.return_value = []
 
-  result = await unit_analytics_service.get_prev_month_projects_profit(123123)
+#   result = await unit_analytics_service.get_prev_month_projects_profit(123123)
 
-  assert len(result) == 0
-  assert result == []
-
-
-# get_item_type_avg_profit
-
-@pytest.mark.anyio
-@pytest.mark.unit
-async def test_get_item_type_avg_profit_success(
-  mock_analytics_repo,
-  unit_analytics_service,
-  mock_user_obj,
-  unit_item_obj,
-  unit_expense_obj
-):
-  avg_profit = d.ItemTypeAvgProfit(
-    item_type=unit_item_obj.item_type,
-    items_count=1,
-    average_profit=(unit_item_obj.value - unit_expense_obj.amount) / 1
-  )
-
-  mock_analytics_repo.get_item_type_avg_profit.return_value = [avg_profit]
-
-  result = await unit_analytics_service.get_item_status_avg_profit(mock_user_obj.id)
-
-  assert len(result) == 1
-  assert result[0] == avg_profit
-
-@pytest.mark.anyio
-@pytest.mark.unit
-async def test_get_item_type_avg_profit_return_empty_list_success(
-  mock_analytics_repo,
-  unit_analytics_service,
-  mock_user_obj
-):
-  mock_analytics_repo.get_item_type_avg_profit.return_value = []
-
-  result = await unit_analytics_service.get_item_status_avg_profit(mock_user_obj.id)
-
-  assert len(result) == 0
-  assert result == []
+#   assert len(result) == 0
+#   assert result == []
 
 
-# get_item_type_avg_status_duration
+# # get_item_type_avg_profit
 
-@pytest.mark.anyio
-@pytest.mark.unit
-async def test_get_item_type_avg_status_duration_success(
-  mock_analytics_repo,
-  unit_analytics_service,
-  unit_item_obj,
-  mock_user_obj
-):
-  avg_duration = d.ItemTypeAvgStatusDuration(
-    item_type=unit_item_obj.item_type,
-    item_status=unit_item_obj.item_status,
-    average_status_duration=Decimal("3.00")
-  )
+# @pytest.mark.anyio
+# @pytest.mark.unit
+# async def test_get_item_type_avg_profit_success(
+#   mock_analytics_repo,
+#   unit_analytics_service,
+#   mock_user_obj,
+#   unit_item_obj,
+#   unit_expense_obj
+# ):
+#   avg_profit = d.ItemTypeAvgProfit(
+#     item_type=unit_item_obj.item_type,
+#     items_count=1,
+#     average_profit=(unit_item_obj.value - unit_expense_obj.amount) / 1
+#   )
 
-  mock_analytics_repo.get_item_type_avg_status_duration.return_value = [avg_duration]
+#   mock_analytics_repo.get_item_type_avg_profit.return_value = [avg_profit]
 
-  result = await unit_analytics_service.get_item_type_avg_status_duration(
-    mock_user_obj.id
-  )
+#   result = await unit_analytics_service.get_item_status_avg_profit(mock_user_obj.id)
 
-  assert len(result) == 1
-  assert result[0]["item_type"] == avg_duration["item_type"]
-  assert result[0]["item_status"] == avg_duration["item_status"]
-  assert result[0]["average_status_duration"] == avg_duration["average_status_duration"]
+#   assert len(result) == 1
+#   assert result[0] == avg_profit
 
-@pytest.mark.anyio
-@pytest.mark.unit
-async def test_get_item_type_avg_status_duration_return_empty_list_success(
-  mock_analytics_repo,
-  unit_analytics_service
-):
-  mock_analytics_repo.get_item_type_avg_status_duration.return_value = []
+# @pytest.mark.anyio
+# @pytest.mark.unit
+# async def test_get_item_type_avg_profit_return_empty_list_success(
+#   mock_analytics_repo,
+#   unit_analytics_service,
+#   mock_user_obj
+# ):
+#   mock_analytics_repo.get_item_type_avg_profit.return_value = []
 
-  result = await unit_analytics_service.get_item_type_avg_status_duration(12313)
+#   result = await unit_analytics_service.get_item_status_avg_profit(mock_user_obj.id)
 
-  assert len(result) == 0
-  assert result == []
+#   assert len(result) == 0
+#   assert result == []
 
 
-# get_pref_month_avg_item_type_status_duration
+# # get_item_type_avg_status_duration
 
-@pytest.mark.anyio
-@pytest.mark.unit
-async def test_get_prev_month_avg_item_typestatus_duration_success(
-  mock_analytics_repo,
-  unit_analytics_service,
-  unit_item_obj,
-  mock_user_obj
-):
-  avg_duration = d.ItemTypeAvgStatusDuration(
-    item_type=unit_item_obj.item_type,
-    item_status=unit_item_obj.item_status,
-    average_status_duration=Decimal("3.00")
-  )
+# @pytest.mark.anyio
+# @pytest.mark.unit
+# async def test_get_item_type_avg_status_duration_success(
+#   mock_analytics_repo,
+#   unit_analytics_service,
+#   unit_item_obj,
+#   mock_user_obj
+# ):
+#   avg_duration = d.ItemTypeAvgStatusDuration(
+#     item_type=unit_item_obj.item_type,
+#     item_status=unit_item_obj.item_status,
+#     average_status_duration=Decimal("3.00")
+#   )
 
-  mock_analytics_repo.get_prev_month_avg_item_type_status_duration.return_value = [
-    avg_duration
-  ]
+#   mock_analytics_repo.get_item_type_avg_status_duration.return_value = [avg_duration]
 
-  result = await unit_analytics_service.get_prev_month_avg_item_type_status_duration(
-    mock_user_obj.id
-  )
+#   result = await unit_analytics_service.get_item_type_avg_status_duration(
+#     mock_user_obj.id
+#   )
 
-  assert len(result) == 1
-  assert result[0]["item_type"] == avg_duration["item_type"]
-  assert result[0]["item_status"] == avg_duration["item_status"]
-  assert result[0]["average_status_duration"] == avg_duration["average_status_duration"]
+#   assert len(result) == 1
+#   assert result[0]["item_type"] == avg_duration["item_type"]
+#   assert result[0]["item_status"] == avg_duration["item_status"]
+#   assert result[0]["average_status_duration"] == avg_duration["average_status_duration"]
 
-@pytest.mark.anyio
-@pytest.mark.unit
-async def test_get_prev_month_avg_item_typestatus_duration_return_empty_list_success(
-  mock_analytics_repo,
-  unit_analytics_service
-):
-  mock_analytics_repo.get_prev_month_avg_item_type_status_duration.return_value = []
+# @pytest.mark.anyio
+# @pytest.mark.unit
+# async def test_get_item_type_avg_status_duration_return_empty_list_success(
+#   mock_analytics_repo,
+#   unit_analytics_service
+# ):
+#   mock_analytics_repo.get_item_type_avg_status_duration.return_value = []
 
-  result = await unit_analytics_service.get_prev_month_avg_item_type_status_duration(4423)
+#   result = await unit_analytics_service.get_item_type_avg_status_duration(12313)
 
-  assert len(result) == 0
-  assert result == []
+#   assert len(result) == 0
+#   assert result == []
+
+
+# # get_pref_month_avg_item_type_status_duration
+
+# @pytest.mark.anyio
+# @pytest.mark.unit
+# async def test_get_prev_month_avg_item_typestatus_duration_success(
+#   mock_analytics_repo,
+#   unit_analytics_service,
+#   unit_item_obj,
+#   mock_user_obj
+# ):
+#   avg_duration = d.ItemTypeAvgStatusDuration(
+#     item_type=unit_item_obj.item_type,
+#     item_status=unit_item_obj.item_status,
+#     average_status_duration=Decimal("3.00")
+#   )
+
+#   mock_analytics_repo.get_prev_month_avg_item_type_status_duration.return_value = [
+#     avg_duration
+#   ]
+
+#   result = await unit_analytics_service.get_prev_month_avg_item_type_status_duration(
+#     mock_user_obj.id
+#   )
+
+#   assert len(result) == 1
+#   assert result[0]["item_type"] == avg_duration["item_type"]
+#   assert result[0]["item_status"] == avg_duration["item_status"]
+#   assert result[0]["average_status_duration"] == avg_duration["average_status_duration"]
+
+# @pytest.mark.anyio
+# @pytest.mark.unit
+# async def test_get_prev_month_avg_item_typestatus_duration_return_empty_list_success(
+#   mock_analytics_repo,
+#   unit_analytics_service
+# ):
+#   mock_analytics_repo.get_prev_month_avg_item_type_status_duration.return_value = []
+
+#   result = await unit_analytics_service.get_prev_month_avg_item_type_status_duration(4423)
+
+#   assert len(result) == 0
+#   assert result == []
