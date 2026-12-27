@@ -127,14 +127,12 @@ async def test_get_project_not_found_error(
 async def test_list_projects_success(
   mock_project_repo,
   unit_project_service,
-  unit_project_obj,
-  unit_client_obj
+  unit_project_obj
 ):
   mock_project_repo.list_projects_for_user.return_value = [unit_project_obj]
 
   result = await unit_project_service.list_projects(
-    unit_project_obj.client_id,
-    unit_client_obj.user_id
+    unit_project_obj.client_id
   )
 
   assert len(result) == 1
@@ -148,7 +146,7 @@ async def test_list_projects_return_empty_list_success(
 ):
   mock_project_repo.list_projects_for_user.return_value = []
 
-  result = await unit_project_service.list_projects(21, 34)
+  result = await unit_project_service.list_projects(2153)
 
   assert len(result) == 0
   assert result == []
