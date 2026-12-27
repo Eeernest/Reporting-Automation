@@ -129,6 +129,62 @@ async def test_register_client_database_error(
   assert exc.value.detail == e.DatabaseIntegrityError.detail
 
 
+# get_client
+
+@pytest.mark.anyio
+@pytest.mark.unit
+async def test_get_client_success(mock_client_repo, unit_client_service, unit_client_obj):
+  mock_client_repo.get_by_id_for_user.return_value = unit_client_obj
+
+  result = await unit_client_service.get_client(
+    unit_client_obj.id,
+    unit_client_obj.user_id
+  )
+
+  assert result == unit_client_obj
+
+@pytest.mark.anyio
+@pytest.mark.unit
+async def test_get_client_return_none_success(mock_client_repo, unit_client_service):
+  mock_client_repo.get_by_id_for_user.return_value = None
+
+  with pytest.raises(e.ClientNotFoundError) as exc:
+    await unit_client_service.get_client(1, 12)
+
+  assert isinstance(exc.value, e.ClientNotFoundError)
+  assert exc.value.detail == e.ClientNotFoundError.detail
+
+
+# get_all_clients
+
+@pytest.mark.anyio
+@pytest.mark.unit
+async def test_get_all_clients_success(
+  mock_client_repo,
+  unit_client_service,
+  unit_client_obj
+):
+  mock_client_repo.get_all_by_owner.return_value = [unit_client_obj]
+
+  result = await unit_client_service.get_all_clients(unit_client_obj.user_id)
+
+  assert len(result) == 1
+  assert result[0] == unit_client_obj
+
+@pytest.mark.anyio
+@pytest.mark.unit
+async def test_get_all_clients_return_empty_list_success(
+  mock_client_repo,
+  unit_client_service
+):
+  mock_client_repo.get_all_by_owner.return_value = []
+
+  result = await unit_client_service.get_all_clients(11235813)
+
+  assert len(result) == 0
+  assert result == []
+
+
 # update_client
 
 @pytest.mark.anyio
@@ -223,59 +279,3 @@ async def tset_delete_client_database_integrity_error(
 
   assert isinstance(exc.value, e.DatabaseIntegrityError)
   assert exc.value == e.DatabaseIntegrityError.detail
-
-
-# get_client
-
-@pytest.mark.anyio
-@pytest.mark.unit
-async def test_get_client_success(mock_client_repo, unit_client_service, unit_client_obj):
-  mock_client_repo.get_by_id_and_owner.return_value = unit_client_obj
-
-  result = await unit_client_service.get_client(
-    unit_client_obj.id,
-    unit_client_obj.user_id
-  )
-
-  assert result == unit_client_obj
-
-@pytest.mark.anyio
-@pytest.mark.unit
-async def test_get_client_return_none_success(mock_client_repo, unit_client_service):
-  mock_client_repo.get_by_id_and_owner.return_value = None
-
-  with pytest.raises(e.ClientNotFoundError) as exc:
-    await unit_client_service.get_client(1, 12)
-
-  assert isinstance(exc.value, e.ClientNotFoundError)
-  assert exc.value.detail == e.ClientNotFoundError.detail
-
-
-# get_all_clients
-
-@pytest.mark.anyio
-@pytest.mark.unit
-async def test_get_all_clients_success(
-  mock_client_repo,
-  unit_client_service,
-  unit_client_obj
-):
-  mock_client_repo.get_all_by_owner.return_value = [unit_client_obj]
-
-  result = await unit_client_service.get_all_clients(unit_client_obj.user_id)
-
-  assert len(result) == 1
-  assert result[0] == unit_client_obj
-
-@pytest.mark.anyio
-@pytest.mark.unit
-async def test_get_all_clients_return_empty_list_success(
-  mock_client_repo,
-  unit_client_service
-):
-  mock_client_repo.get_all_by_owner.return_value = []
-
-  result = await unit_client_service.get_all_clients(11235813)
-
-  assert len(result) == 0
-  assert result == []
