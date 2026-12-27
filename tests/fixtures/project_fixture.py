@@ -5,6 +5,7 @@ from httpx import AsyncClient, ASGITransport
 import pytest
 
 from app.dependencies.client_dependency import get_verified_client
+from app.dependencies.permit_dependency import get_current_user
 from app.dependencies.project_dependency import get_project_service
 from app.main import app
 from app.models.project_model import Project
@@ -24,10 +25,12 @@ def integ_project_service(integ_project_repo, db_session):
 @pytest.fixture
 async def integ_project_router(
   integ_project_service,
-  registered_client_obj
+  registered_client_obj,
+  saved_user_obj
 ):
-  app.dependency_overrides[get_verified_client] = lambda: registered_client_obj
   app.dependency_overrides[get_project_service] = lambda: integ_project_service
+  app.dependency_overrides[get_verified_client] = lambda: registered_client_obj
+  app.dependency_overrides[get_current_user] = lambda: saved_user_obj
 
   async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as c:
     yield c
