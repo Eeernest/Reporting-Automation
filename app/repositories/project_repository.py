@@ -39,15 +39,16 @@ class ProjectRepository:
 
     return result.scalar_one_or_none()
 
-  # async def get_all_by_owner(self, user_id: int, client_id: int) -> list[Project]:
-  #   stmt = (
-  #     select(Project)
-  #     .where(
-  #       Project.user_id == user_id,
-  #       Project.client_id == client_id
-  #     )
-  #   )
+  async def list_projects_for_user(self, user_id: int, client_id: int) -> list[Project]:
+    stmt = (
+      select(Project)
+      .join(Client, Client.id == Project.client_id)
+      .where(
+        Client.id == client_id,
+        Client.user_id == user_id
+      )
+    )
 
-  #   result = await self.session.execute(stmt)
+    result = await self.session.execute(stmt)
 
-  #   return list(result.scalars().all())
+    return list(result.scalars().all())
