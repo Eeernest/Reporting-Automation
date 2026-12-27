@@ -10,23 +10,23 @@ class AnalyticsService:
   async def get_project_profit(self, project_id: int) -> d.ProjectProfit:
     return await self.analytics_repo.get_project_profit(project_id)
 
-  async def get_prev_month_projects_profit(
-    self,
-    user_id: int
-  ) -> list[d.PrevMonthProjectProfit]:
-    return await self.analytics_repo.get_prev_month_projects_profit(user_id)
+  # async def get_prev_month_projects_profit(
+  #   self,
+  #   user_id: int
+  # ) -> list[d.PrevMonthProjectProfit]:
+  #   return await self.analytics_repo.get_prev_month_projects_profit(user_id)
 
-  async def get_item_status_avg_profit(self, user_id: int) -> list[d.ItemTypeAvgProfit]:
-    return await self.analytics_repo.get_item_type_avg_profit(user_id)
+  # async def get_item_status_avg_profit(self, user_id: int) -> list[d.ItemTypeAvgProfit]:
+  #   return await self.analytics_repo.get_item_type_avg_profit(user_id)
 
-  async def get_item_type_avg_status_duration(
-    self,
-    user_id: int
-  ) -> list[d.ItemTypeAvgStatusDuration]:
-    return await self.analytics_repo.get_item_type_avg_status_duration(user_id)
+  # async def get_item_type_avg_status_duration(
+  #   self,
+  #   user_id: int
+  # ) -> list[d.ItemTypeAvgStatusDuration]:
+  #   return await self.analytics_repo.get_item_type_avg_status_duration(user_id)
 
-  async def get_prev_month_avg_item_type_status_duration(
-    self,
-    user_id: int
-  ) -> list[d.ItemTypeAvgStatusDuration]:
-    return await self.analytics_repo.get_prev_month_avg_item_type_status_duration(user_id)
+  # async def get_prev_month_avg_item_type_status_duration(
+  #   self,
+  #   user_id: int
+  # ) -> list[d.ItemTypeAvgStatusDuration]:
+  #   return await self.analytics_repo.get_prev_month_avg_item_type_status_duration(user_id)
