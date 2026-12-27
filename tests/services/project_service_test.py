@@ -85,11 +85,11 @@ async def test_register_client_database_integrity_error(
   assert exc.value.detail == e.DatabaseIntegrityError.detail
 
 
-# get_by_id_for_user
+# get_project
 
 @pytest.mark.anyio
 @pytest.mark.unit
-async def test_get_by_id_for_user_success(
+async def test_get_project_success(
   mock_project_repo,
   unit_project_service,
   unit_project_obj,
@@ -107,7 +107,7 @@ async def test_get_by_id_for_user_success(
 
 @pytest.mark.anyio
 @pytest.mark.unit
-async def test_get_by_id_for_user_project_not_found_error(
+async def test_get_project_not_found_error(
   mock_project_repo,
   unit_project_service,
 ):
@@ -118,6 +118,40 @@ async def test_get_by_id_for_user_project_not_found_error(
 
   assert isinstance(exc.value, e.ProjectNotFoundError)
   assert exc.value.detail == e.ProjectNotFoundError.detail
+
+
+# list_projects
+
+@pytest.mark.anyio
+@pytest.mark.unit
+async def test_list_projects_success(
+  mock_project_repo,
+  unit_project_service,
+  unit_project_obj,
+  unit_client_obj
+):
+  mock_project_repo.list_projects_for_user.return_value = [unit_project_obj]
+
+  result = await unit_project_service.list_projects(
+    unit_project_obj.client_id,
+    unit_client_obj.user_id
+  )
+
+  assert len(result) == 1
+  assert result[0] == unit_project_obj
+
+@pytest.mark.anyio
+@pytest.mark.unit
+async def test_list_projects_return_empty_list_success(
+  mock_project_repo,
+  unit_project_service
+):
+  mock_project_repo.list_projects_for_user.return_value = []
+
+  result = await unit_project_service.list_projects(21, 34)
+
+  assert len(result) == 0
+  assert result == []
 
 
 # update_project
@@ -208,38 +242,3 @@ async def test_delete_project_database_inegrity_error(
 
   assert isinstance(exc.value, e.DatabaseIntegrityError)
   assert exc.value.detail == e.DatabaseIntegrityError.detail
-
-
-
-
-# # get_all_projects
-
-# @pytest.mark.anyio
-# @pytest.mark.unit
-# async def test_get_all_projects_success(
-#   mock_project_repo,
-#   unit_project_service,
-#   unit_project_obj
-# ):
-#   mock_project_repo.get_all_by_owner.return_value = [unit_project_obj]
-
-#   result = await unit_project_service.get_all_projects(
-#     unit_project_obj.user_id,
-#     unit_project_obj.client_id
-#   )
-
-#   assert len(result) == 1
-#   assert result[0] == unit_project_obj
-
-# @pytest.mark.anyio
-# @pytest.mark.unit
-# async def test_get_all_projects_return_empty_list_success(
-#   mock_project_repo,
-#   unit_project_service
-# ):
-#   mock_project_repo.get_all_by_owner.return_value = []
-
-#   result = await unit_project_service.get_all_projects(21, 34)
-
-#   assert len(result) == 0
-#   assert result == []
