@@ -11,27 +11,12 @@ async def test_create_client(integ_client_repo, integ_client_obj):
   assert result == integ_client_obj
 
 
-# delete_client
+# get_by_id_for_user
 
 @pytest.mark.anyio
 @pytest.mark.integration
-async def test_delete_client(integ_client_repo, registered_client_obj):
-  await integ_client_repo.delete_client(registered_client_obj)
-
-  still_exists = await integ_client_repo.get_by_id_and_owner(
-    registered_client_obj.id,
-    registered_client_obj.user_id
-  )
-
-  assert still_exists is None
-
-
-# get_by_id_and_user_id
-
-@pytest.mark.anyio
-@pytest.mark.integration
-async def test_get_by_id_and_owner_success(integ_client_repo, registered_client_obj):
-  result = await integ_client_repo.get_by_id_and_owner(
+async def test_get_by_id_for_user_success(integ_client_repo, registered_client_obj):
+  result = await integ_client_repo.get_by_id_for_user(
     registered_client_obj.id,
     registered_client_obj.user_id
   )
@@ -40,10 +25,11 @@ async def test_get_by_id_and_owner_success(integ_client_repo, registered_client_
 
 @pytest.mark.anyio
 @pytest.mark.integration
-async def test_get_by_id_and_owner_none_success(integ_client_repo):
-  result = await integ_client_repo.get_by_id_and_owner(12, 12)
+async def test_get_by_id_for_user_none_success(integ_client_repo):
+  result = await integ_client_repo.get_by_id_for_user(12, 12)
 
   assert result == None
+
 
 # get_all_by_owner
 
@@ -61,3 +47,18 @@ async def test_get_all_by_owner_return_none_success(integ_client_repo):
   result = await integ_client_repo.get_all_by_owner(11235813)
 
   assert len(result) == 0
+
+
+# delete_client
+
+@pytest.mark.anyio
+@pytest.mark.integration
+async def test_delete_client(integ_client_repo, registered_client_obj):
+  await integ_client_repo.delete_client(registered_client_obj)
+
+  still_exists = await integ_client_repo.get_by_id_for_user(
+    registered_client_obj.id,
+    registered_client_obj.user_id
+  )
+
+  assert still_exists is None
