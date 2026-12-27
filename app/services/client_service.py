@@ -31,7 +31,7 @@ class ClientService:
       notes=notes
     )
 
-    added_client_obj = await self._add_client_or_raise(client_obj)
+    added_client_obj = await self._create_client_or_raise(client_obj)
 
     await self._commit_client_or_raise(client_obj)
 
@@ -75,9 +75,9 @@ class ClientService:
 
   # client_repo and session
 
-  async def _add_client_or_raise(self, client_obj: Client) -> Client:
+  async def _create_client_or_raise(self, client_obj: Client) -> Client:
     try:
-      return await self.client_repo.add_client(client_obj)
+      return await self.client_repo.create_client(client_obj)
 
     except IntegrityError as exc:
       await self.session.rollback()
