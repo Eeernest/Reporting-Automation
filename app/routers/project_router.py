@@ -43,20 +43,20 @@ async def get_project(
     user_id=user.id,
   )
 
-# @router.patch(
-#   "/clients/{client_id}/projects/{project_id}",
-#   response_model=s.UpdateProjectResponse,
-#   status_code=status.HTTP_200_OK
-# )
-# async def update_project(
-#   project: VerifiedProjectDep,
-#   service: ProjectServiceDep,
-#   request: s.UpdateProjectRequest
-# ):
-#   return await service.update_project(
-#     project_obj=project,
-#     update_data=request.model_dump(exclude_unset=True)
-#   )
+@router.patch(
+  "/clients/{client_id}/projects/{project_id}",
+  response_model=s.UpdateProjectResponse,
+  status_code=status.HTTP_200_OK
+)
+async def update_project(
+  project: VerifiedProjectDep,
+  service: ProjectServiceDep,
+  request: s.UpdateProjectRequest
+):
+  return await service.update_project(
+    project_obj=project,
+    update_data=request.model_dump(exclude_unset=True)
+  )
 
 # @router.delete(
 #   "/clients/{client_id}/projects/{project_id}",

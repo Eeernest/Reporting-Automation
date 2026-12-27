@@ -18,10 +18,10 @@ def get_project_service(session: SessionDep):
 async def get_verified_project(
   project_id: int,
   client_id: int,
-  user_id: CurrentUserDep,
+  user: CurrentUserDep,
   service: ProjectServiceDep
 ) -> Project:
-  return await service.get_project(project_id, client_id, user_id)
+  return await service.get_project(project_id, client_id, user.id)
 
 
 # Alias Variables
