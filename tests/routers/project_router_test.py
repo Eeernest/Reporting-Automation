@@ -51,7 +51,10 @@ async def test_register_project_credentials_validation_error(
 
 @pytest.mark.anyio
 @pytest.mark.integration
-async def test_get_project_success(integ_project_router, registered_project_obj):
+async def test_get_project_success(
+  integ_project_router,
+  registered_project_obj,
+):  
   result = await integ_project_router.get(
     f"/clients/{registered_project_obj.client_id}/projects/{registered_project_obj.id}"
   )
