@@ -39,7 +39,7 @@ class ProjectRepository:
 
     return result.scalar_one_or_none()
 
-  async def list_projects_for_user(self, user_id: int, client_id: int) -> list[Project]:
+  async def list_projects_for_user(self, client_id: int, user_id: int) -> list[Project]:
     stmt = (
       select(Project)
       .join(Client, Client.id == Project.client_id)

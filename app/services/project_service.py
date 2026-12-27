@@ -42,6 +42,9 @@ class ProjectService:
   async def get_project(self, project_id: int, client_id: int, user_id: int) -> Project:
     return await self._get_project_or_raise(project_id, client_id, user_id)
 
+  async def list_projects(self, client_id: int, user_id: int) -> list[Project]:
+    return await self.project_repo.list_projects_for_user(client_id, user_id)
+
   async def update_project(
     self,
     project_obj: Project,
@@ -57,12 +60,6 @@ class ProjectService:
     await self.project_repo.delete_project(project_obj)
 
     await self._commit_project_or_raise(project_obj=None)
-
-  # async def get_project(self, project_id: int, user_id: int, client_id: int) -> Project:
-  #   return await self._get_project_or_raise(project_id, user_id, client_id)
-
-  # async def get_all_projects(self, user_id: int, client_id: int) -> list[Project]:
-  #   return await self.project_repo.get_all_by_owner(user_id, client_id)
 
 
   # Helper Methods
