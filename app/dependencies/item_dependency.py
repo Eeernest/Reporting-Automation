@@ -3,6 +3,7 @@ from typing import Annotated
 from fastapi import Depends
 
 from app.db.database import SessionDep
+from app.dependencies.permit_dependency import CurrentUserDep
 from app.dependencies.project_dependency import VerifiedProjectDep
 from app.models.item_model import Item
 from app.models.item_status_history_model import ItemStatusHistory
@@ -18,10 +19,11 @@ def get_item_service(session: SessionDep):
 
 async def get_verified_item(
   item_id: int,
-  verified_project: VerifiedProjectDep,
+  project: VerifiedProjectDep,
+  user: CurrentUserDep,
   service: ItemServiceDep
 ) -> Item:
-  return await service.get_item(item_id, verified_project.id)
+  return await service.get_item(item_id, project.id, user.id)
 
 async def get_status_history(
   item: VerifiedItemDep,
