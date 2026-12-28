@@ -57,7 +57,7 @@ class ItemRepository:
 
   # ItemStatusHistory Model
 
-  async def add_status_history(
+  async def create_status_history(
     self,
     item_status_obj: ItemStatusHistory
   ) -> ItemStatusHistory:
