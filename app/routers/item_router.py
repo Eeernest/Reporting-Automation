@@ -113,12 +113,12 @@ async def get_status_history(
   )
 
 @router.get(
-  "/projects/{project_id}/items/{item_id}/status_history",
+  "/projects/{project_id}/items/{item_id}/statuses",
   response_model=list[s.GetStatusHistoryResponse],
   status_code=status.HTTP_200_OK
 )
-async def get_all_status_histories(item: VerifiedItemDep, service: ItemServiceDep):
-  return await service.get_all_status_histories(item_id=item.id)
+async def list_statuses(item: VerifiedItemDep, service: ItemServiceDep):
+  return await service.list_statuses(item_id=item.id)
 
 @router.patch(
   "/items/{item_id}/statuses/{status_id}",
