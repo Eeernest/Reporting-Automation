@@ -1,6 +1,7 @@
 from fastapi import APIRouter, status
 
 from app.dependencies.item_dependency import ItemServiceDep, VerifiedItemDep, VerifiedStatusHistoryDep
+from app.dependencies.permit_dependency import CurrentUserDep
 from app.dependencies.project_dependency import VerifiedProjectDep
 import app.schemas.item_schema as s
 
@@ -36,11 +37,13 @@ async def register_item(
 async def get_item(
   item_id: int,
   project: VerifiedProjectDep,
+  user: CurrentUserDep,
   service: ItemServiceDep
 ):
   return await service.get_item(
     item_id=item_id,
-    project_id=project.id
+    project_id=project.id,
+    user_id=user.id
   )
 
 @router.get(
