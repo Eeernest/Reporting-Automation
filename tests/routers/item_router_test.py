@@ -313,20 +313,20 @@ async def test_get_status_history_item_status_history_not_found_error(
   assert data["detail"] == e.ItemStatusHistoryNotFoundError.detail
 
 
-# get_all_status_histories
+# list_statuses
 
 @pytest.mark.anyio
 @pytest.mark.integration
-async def test_get_all_status_histories_success(
+async def test_list_statuses_success(
   integ_item_router,
   registered_item_obj,
   commited_item_status_obj
 ):
-  item = registered_item_obj
-  history = commited_item_status_obj
+  project_id = registered_item_obj.project_id
+  item_id = commited_item_status_obj.item_id
   
   result = await integ_item_router.get(
-    f"/projects/{item.project_id}/items/{history.item_id}/status_history"
+    f"/projects/{project_id}/items/{item_id}/statuses"
   )
 
   data = result.json()
