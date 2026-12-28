@@ -363,31 +363,31 @@ async def test_get_status_history_not_found_error(
   assert exc.value.detail == e.ItemStatusHistoryNotFoundError.detail
 
 
-# get_all_status_histories
+# list_statuses
 
 @pytest.mark.anyio
 @pytest.mark.unit
-async def test_get_all_status_histories_success(
+async def test_list_statuses_success(
   mock_item_repo,
   unit_item_service,
   unit_item_status_obj
 ):
-  mock_item_repo.get_all_status_histories_by_owner.return_value = [unit_item_status_obj]
+  mock_item_repo.list_statuses_for_item.return_value = [unit_item_status_obj]
 
-  result = await unit_item_service.get_all_status_histories(unit_item_status_obj.item_id)
+  result = await unit_item_service.list_statuses(unit_item_status_obj.item_id)
 
   assert len(result) == 1
   assert result[0] == unit_item_status_obj
 
 @pytest.mark.anyio
 @pytest.mark.unit
-async def test_get_all_status_histories_return_empty_list_success(
+async def test_list_statuses_return_empty_list_success(
   mock_item_repo,
   unit_item_service
 ):
-  mock_item_repo.get_all_status_histories_by_owner.return_value = []
+  mock_item_repo.list_statuses_for_item.return_value = []
 
-  result = await unit_item_service.get_all_status_histories(99)
+  result = await unit_item_service.list_statuses(993213)
 
   assert len(result) == 0
   assert result == []
