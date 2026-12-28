@@ -282,13 +282,12 @@ async def test_delete_item_success(
 async def test_get_status_history_success(
   integ_item_router,
   commited_item_status_obj,
-  registered_item_obj
 ):
-  item = registered_item_obj
-  history = commited_item_status_obj
+  item_id = commited_item_status_obj.item_id
+  status_id = commited_item_status_obj.id
   
   result = await integ_item_router.get(
-    f"/projects/{item.project_id}/items/{history.item_id}/status_history/{history.id}"
+    f"/items/{item_id}/statuses/{status_id}"
   )
 
   data = result.json()
@@ -302,13 +301,10 @@ async def test_get_status_history_success(
 @pytest.mark.anyio
 @pytest.mark.integration
 async def test_get_status_history_item_status_history_not_found_error(
-  integ_item_router,
-  registered_item_obj
+  integ_item_router
 ):
-  item = registered_item_obj
-  
   result = await integ_item_router.get(
-    f"/projects/{item.project_id}/items/{item.id}/status_history/{34}"
+    f"/items/{4236}/statuses/{3474}"
   )
 
   data = result.json()
