@@ -344,16 +344,15 @@ async def test_get_all_status_histories_success(
 @pytest.mark.integration
 async def test_update_sattus_history_success(
   integ_item_router,
-  registered_item_obj,
   commited_item_status_obj
 ):
-  item = registered_item_obj
-  history = commited_item_status_obj
+  item_id = commited_item_status_obj.item_id
+  status_id = commited_item_status_obj.id
 
   request = {"item_status": "Production"}
 
   result = await integ_item_router.patch(
-    f"/projects/{item.project_id}/items/{history.item_id}/status_history/{history.id}",
+    f"/items/{item_id}/statuses/{status_id}",
     json=request
   )
 
@@ -368,16 +367,15 @@ async def test_update_sattus_history_success(
 @pytest.mark.integration
 async def test_update_sattus_history_no_field_provided_error(
   integ_item_router,
-  registered_item_obj,
   commited_item_status_obj
 ):
-  item = registered_item_obj
-  history = commited_item_status_obj
+  item_id = commited_item_status_obj.item_id
+  status_id = commited_item_status_obj.id
 
   request = {}
 
   result = await integ_item_router.patch(
-    f"/projects/{item.project_id}/items/{history.item_id}/status_history/{history.id}",
+    f"/items/{item_id}/statuses/{status_id}",
     json=request
   )
 
