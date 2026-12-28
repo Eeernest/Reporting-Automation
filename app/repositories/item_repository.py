@@ -89,15 +89,10 @@ class ItemRepository:
 
     return result.scalar_one_or_none()
 
-  async def get_all_status_histories_by_owner(
-    self,
-    item_id: int
-  ) -> list[ItemStatusHistory]:
+  async def list_statuses_for_item(self, item_id: int) -> list[ItemStatusHistory]:
     stmt = (
       select(ItemStatusHistory)
-      .where(
-        ItemStatusHistory.item_id == item_id
-      )
+      .where(ItemStatusHistory.item_id == item_id)
     )
 
     result = await self.session.execute(stmt)
