@@ -122,8 +122,8 @@ class ItemService:
       user_id
     )
 
-  async def get_all_status_histories(self, item_id: int) -> list[ItemStatusHistory]:
-    return await self.item_repo.get_all_status_histories_by_owner(item_id)
+  async def list_statuses(self, item_id: int) -> list[ItemStatusHistory]:
+    return await self.item_repo.list_statuses_for_item(item_id)
 
   async def update_status_history(
     self,
