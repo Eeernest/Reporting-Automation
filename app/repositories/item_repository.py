@@ -13,7 +13,7 @@ class ItemRepository:
 
   # Item Model
 
-  async def add_item(self, item_obj: Item) -> Item:
+  async def create_item(self, item_obj: Item) -> Item:
     self.session.add(item_obj)
     await self.session.flush()
 
