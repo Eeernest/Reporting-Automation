@@ -122,15 +122,15 @@ async def test_get_by_id_for_item_return_none_success(
   assert result is None
 
 
-# get_all_status_histories_by_owner
+# lsit_statuses_for_item
 
 @pytest.mark.anyio
 @pytest.mark.integration
-async def test_get_all_status_histories_by_owner_success(
+async def test_list_statuses_for_item_success(
   integ_item_repo,
   commited_item_status_obj
 ):
-  result = await integ_item_repo.get_all_status_histories_by_owner(
+  result = await integ_item_repo.list_statuses_for_item(
     commited_item_status_obj.item_id
   )
 
@@ -139,10 +139,10 @@ async def test_get_all_status_histories_by_owner_success(
 
 @pytest.mark.anyio
 @pytest.mark.integration
-async def test_get_all_status_histories_by_owner_return_empty_list_success(
+async def test_list_statuses_for_item_return_empty_list_success(
   integ_item_repo
 ):
-  result = await integ_item_repo.get_all_status_histories_by_owner(45)
+  result = await integ_item_repo.list_statuses_for_item(45)
 
   assert len(result) == 0
   assert result == []
