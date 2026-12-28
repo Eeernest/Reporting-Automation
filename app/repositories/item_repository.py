@@ -66,16 +66,22 @@ class ItemRepository:
 
     return item_status_obj
 
-  async def get_status_history_by_id_and_owner(
+
+  async def get_by_id_for_item(
     self,
-    status_history_id: int,
-    item_id: int
+    status_id: int,
+    item_id: int,
+    user_id: int
   ) -> ItemStatusHistory | None:
     stmt = (
       select(ItemStatusHistory)
+      .join(Item, Item.id == ItemStatusHistory.item_id)
+      .join(Project, Project.id == Item.project_id)
+      .join(Client, Client.id == Project.client_id)
       .where(
-        ItemStatusHistory.id == status_history_id,
-        ItemStatusHistory.item_id == item_id
+        ItemStatusHistory.id == status_id,
+        Item.id == item_id,
+        Client.user_id == user_id
       )
     )
 
