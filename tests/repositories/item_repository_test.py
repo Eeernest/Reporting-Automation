@@ -84,12 +84,12 @@ async def test_delete_item_success(
 
 # ItemStatusModel
 
-# add_status_history
+# create_status_history
 
 @pytest.mark.anyio
 @pytest.mark.integration
-async def test_add_status_history(integ_item_repo, integ_item_status_obj):
-  result = await integ_item_repo.add_status_history(integ_item_status_obj)
+async def test_create_status_history(integ_item_repo, integ_item_status_obj):
+  result = await integ_item_repo.create_status_history(integ_item_status_obj)
 
   assert result.id
   assert result == integ_item_status_obj
