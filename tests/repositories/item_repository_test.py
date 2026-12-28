@@ -13,25 +13,27 @@ async def test_create_item_success(integ_item_repo, integ_item_obj):
   assert result == integ_item_obj
 
 
-# get_by_id_and_owner
+# get_by_id_for_user
 
 @pytest.mark.anyio
 @pytest.mark.integration
-async def test_get_by_id_and_owner_success(
+async def test_get_by_id_for_user_success(
   integ_item_repo,
   registered_item_obj,
+  registered_client_obj
 ):
-  result = await integ_item_repo.get_by_id_and_owner(
+  result = await integ_item_repo.get_by_id_for_user(
     registered_item_obj.id,
     registered_item_obj.project_id,
+    registered_client_obj.user_id
   )
 
   assert result == registered_item_obj
 
 @pytest.mark.anyio
 @pytest.mark.integration
-async def test_get_by_id_and_owner_return_none_success(integ_item_repo):
-  result = await integ_item_repo.get_by_id_and_owner(123, 432)
+async def test_get_by_id_for_user_return_none_success(integ_item_repo):
+  result = await integ_item_repo.get_by_id_for_user(123, 432, 321)
 
   assert result == None
 
@@ -67,12 +69,14 @@ async def test_list_itmes_for_user_return_empty_list_success(integ_item_repo):
 async def test_delete_item_success(
   integ_item_repo,
   registered_item_obj,
+  registered_client_obj
 ):
   await integ_item_repo.delete_item(registered_item_obj)
 
-  still_exists = await integ_item_repo.get_by_id_and_owner(
+  still_exists = await integ_item_repo.get_by_id_for_user(
     registered_item_obj.id,
     registered_item_obj.project_id,
+    registered_client_obj.user_id
   )
 
   assert still_exists is None
