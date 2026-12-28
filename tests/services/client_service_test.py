@@ -155,31 +155,31 @@ async def test_get_client_return_none_success(mock_client_repo, unit_client_serv
   assert exc.value.detail == e.ClientNotFoundError.detail
 
 
-# get_all_clients
+# list_clients
 
 @pytest.mark.anyio
 @pytest.mark.unit
-async def test_get_all_clients_success(
+async def test_list_clients_success(
   mock_client_repo,
   unit_client_service,
   unit_client_obj
 ):
-  mock_client_repo.get_all_by_owner.return_value = [unit_client_obj]
+  mock_client_repo.list_clients_for_user.return_value = [unit_client_obj]
 
-  result = await unit_client_service.get_all_clients(unit_client_obj.user_id)
+  result = await unit_client_service.list_clients(unit_client_obj.user_id)
 
   assert len(result) == 1
   assert result[0] == unit_client_obj
 
 @pytest.mark.anyio
 @pytest.mark.unit
-async def test_get_all_clients_return_empty_list_success(
+async def test_list_clients_return_empty_list_success(
   mock_client_repo,
   unit_client_service
 ):
-  mock_client_repo.get_all_by_owner.return_value = []
+  mock_client_repo.list_clients_for_user.return_value = []
 
-  result = await unit_client_service.get_all_clients(11235813)
+  result = await unit_client_service.list_clients(11235813)
 
   assert len(result) == 0
   assert result == []
