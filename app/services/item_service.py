@@ -60,8 +60,8 @@ class ItemService:
 
     return added_item_obj
 
-  async def get_item(self, item_id: int, project_id: int) -> Item:
-    return await self._get_item_or_raise(item_id, project_id)
+  async def get_item(self, item_id: int, project_id: int, user_id: int) -> Item:
+    return await self._get_item_or_raise(item_id, project_id, user_id)
 
   async def list_items(self, project_id: int) -> list[Item]:
     return await self.item_repo.list_items_for_user(project_id)
@@ -146,8 +146,8 @@ class ItemService:
 
   # item_repo
 
-  async def _get_item_or_raise(self, item_id: int, project_id: int) -> Item:
-    item_obj = await self.item_repo.get_by_id_and_owner(item_id, project_id)
+  async def _get_item_or_raise(self, item_id: int, project_id: int, user_id: int) -> Item:
+    item_obj = await self.item_repo.get_by_id_for_user(item_id, project_id, user_id)
 
     if not item_obj:
       raise e.ItemNotFoundError()
