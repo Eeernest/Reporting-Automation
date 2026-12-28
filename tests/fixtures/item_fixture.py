@@ -114,7 +114,7 @@ async def commited_item_status_obj(
   integ_item_repo,
   integ_item_status_obj
 ):
-  added_item_status_obj = await integ_item_repo.add_status_history(integ_item_status_obj)
+  added_item_status_obj = await integ_item_repo.create_status_history(integ_item_status_obj)
 
   await db_session.commit()
 
