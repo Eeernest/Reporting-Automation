@@ -71,6 +71,74 @@ async def test_register_client_name_unavailable_error(integ_client_router):
   assert data["detail"] == e.NameUnavailableError.detail
 
 
+# get_client
+
+@pytest.mark.anyio
+@pytest.mark.integration
+async def test_get_client_success(integ_client_router, registered_client_obj):
+  result = await integ_client_router.get(f"/clients/{registered_client_obj.id}")
+
+  data = result.json()
+
+  assert result.status_code == status.HTTP_200_OK
+  assert data["id"] == registered_client_obj.id
+  assert data["user_id"] == registered_client_obj.user_id
+  assert data["name"] == registered_client_obj.name
+  assert data["email"] == registered_client_obj.email
+  assert data["phone_number"] == registered_client_obj.phone_number
+  assert data["notes"] == registered_client_obj.notes
+
+@pytest.mark.anyio
+@pytest.mark.integration
+async def test_get_client_not_found_error(integ_client_router):
+  result = await integ_client_router.get(f"/clients/{1}")
+
+  data = result.json()
+
+  assert result.status_code == status.HTTP_404_NOT_FOUND
+  assert data["detail"] == e.ClientNotFoundError.detail
+
+
+# list_clients
+
+@pytest.mark.anyio
+@pytest.mark.integration
+async def test_list_clients_success(integ_client_router):
+  request = {
+    "name": "test client",
+    "phone_number": "123123123",
+    "email": "testclient@example.com",
+    "notes": "test notes"
+  }
+
+  await integ_client_router.post("/clients", json=request)
+
+  result = await integ_client_router.get("/clients")
+
+  data = result.json()
+
+  assert result.status_code == status.HTTP_200_OK
+  assert len(data) == 1
+  assert data[0]["id"]
+  assert data[0]["user_id"]
+  assert data[0]["name"]
+  assert data[0]["email"]
+  assert data[0]["phone_number"]
+  assert data[0]["notes"]
+
+
+@pytest.mark.anyio
+@pytest.mark.integration
+async def test_list_clients_return_empty_list_success(integ_client_router):
+  result = await integ_client_router.get("/clients")
+
+  data = result.json()
+
+  assert result.status_code == status.HTTP_200_OK
+  assert len(data) == 0
+  assert data == []
+
+
 # update_client
 
 @pytest.mark.anyio
@@ -143,70 +211,3 @@ async def test_delete_client_success(integ_client_router, registered_client_obj)
   result = await integ_client_router.delete(f"/clients/{registered_client_obj.id}")
 
   assert result.status_code == status.HTTP_204_NO_CONTENT
-
-
-# get_client
-
-@pytest.mark.anyio
-@pytest.mark.integration
-async def test_get_client_success(integ_client_router, registered_client_obj):
-  result = await integ_client_router.get(f"/clients/{registered_client_obj.id}")
-
-  data = result.json()
-
-  assert result.status_code == status.HTTP_200_OK
-  assert data["id"] == registered_client_obj.id
-  assert data["user_id"] == registered_client_obj.user_id
-  assert data["name"] == registered_client_obj.name
-  assert data["email"] == registered_client_obj.email
-  assert data["phone_number"] == registered_client_obj.phone_number
-  assert data["notes"] == registered_client_obj.notes
-
-@pytest.mark.anyio
-@pytest.mark.integration
-async def test_get_client_not_found_error(integ_client_router):
-  result = await integ_client_router.get(f"/clients/{1}")
-
-  data = result.json()
-
-  assert result.status_code == status.HTTP_404_NOT_FOUND
-  assert data["detail"] == e.ClientNotFoundError.detail
-
-# get_all_clients
-
-@pytest.mark.anyio
-@pytest.mark.integration
-async def test_get_all_clients_success(integ_client_router):
-  request = {
-    "name": "test client",
-    "phone_number": "123123123",
-    "email": "testclient@example.com",
-    "notes": "test notes"
-  }
-
-  await integ_client_router.post("/clients", json=request)
-
-  result = await integ_client_router.get("/clients")
-
-  data = result.json()
-
-  assert result.status_code == status.HTTP_200_OK
-  assert len(data) == 1
-  assert data[0]["id"]
-  assert data[0]["user_id"]
-  assert data[0]["name"]
-  assert data[0]["email"]
-  assert data[0]["phone_number"]
-  assert data[0]["notes"]
-
-
-@pytest.mark.anyio
-@pytest.mark.integration
-async def test_get_all_clients_return_empty_list_success(integ_client_router):
-  result = await integ_client_router.get("/clients")
-
-  data = result.json()
-
-  assert result.status_code == status.HTTP_200_OK
-  assert len(data) == 0
-  assert data == []
