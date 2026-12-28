@@ -113,11 +113,13 @@ class ItemService:
   async def get_status_history(
     self,
     status_history_id: int,
-    item_id: int
+    item_id: int,
+    user_id: int
   ) -> ItemStatusHistory:
     return await self._get_status_history_or_raise(
       status_history_id,
-      item_id
+      item_id,
+      user_id
     )
 
   async def get_all_status_histories(self, item_id: int) -> list[ItemStatusHistory]:
@@ -161,11 +163,13 @@ class ItemService:
   async def _get_status_history_or_raise(
     self,
     status_history_id: int,
-    item_id: int
+    item_id: int,
+    user_id: int
   ) -> ItemStatusHistory:
-    status_history_obj = await self.item_repo.get_status_history_by_id_and_owner(
+    status_history_obj = await self.item_repo.get_by_id_for_item(
       status_history_id,
-      item_id
+      item_id,
+      user_id
     )
 
     if not status_history_obj:
