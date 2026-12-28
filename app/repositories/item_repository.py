@@ -1,6 +1,7 @@
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.models.client_model import Client
 from app.models.item_model import Item
 from app.models.item_status_history_model import ItemStatusHistory
 from app.models.project_model import Project
@@ -19,23 +20,26 @@ class ItemRepository:
 
     return item_obj
 
-  async def get_by_id_and_owner(
+  async def get_by_id_for_user(
     self,
     item_id: int,
     project_id: int,
+    user_id: int
   ) -> Item | None:
     stmt = (
       select(Item)
+      .join(Project, Project.id == Item.project_id)
+      .join(Client, Client.id == Project.client_id)
       .where(
         Item.id == item_id,
-        Item.project_id == project_id
+        Project.id == project_id,
+        Client.user_id == user_id
       )
     )
 
     result = await self.session.execute(stmt)
 
     return result.scalar_one_or_none()
-
 
   async def list_items_for_user(self, project_id: int) -> list[Item]:
     stmt = (
