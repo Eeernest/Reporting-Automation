@@ -391,14 +391,13 @@ async def test_update_sattus_history_no_field_provided_error(
 @pytest.mark.integration
 async def test_delete_status_history_success(
   integ_item_router,
-  registered_item_obj,
   commited_item_status_obj
 ):
-  item = registered_item_obj
-  history = commited_item_status_obj
+  item_id = commited_item_status_obj.item_id
+  status_id = commited_item_status_obj.id
 
   result = await integ_item_router.delete(
-    f"/projects/{item.project_id}/items/{history.item_id}/status_history/{history.id}"
+    f"/items/{item_id}/statuses/{status_id}"
   )
 
   assert result.status_code == status.HTTP_204_NO_CONTENT
