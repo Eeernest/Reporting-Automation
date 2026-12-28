@@ -136,7 +136,7 @@ async def update_status_history(
   )
 
 @router.delete(
-  "/projects/{project_id}/items/{item_id}/status_history/{status_history_id}",
+  "/items/{item_id}/statuses/{status_id}",
   status_code=status.HTTP_204_NO_CONTENT
 )
 async def delete_status_history(
