@@ -43,7 +43,7 @@ class ItemService:
       description=description
     )
 
-    added_item_obj = await self._add_item_or_raise(item_obj)
+    added_item_obj = await self._create_item_or_raise(item_obj)
 
     status_history_obj = ItemStatusHistory(
       item_id=added_item_obj.id,
@@ -172,9 +172,9 @@ class ItemService:
 
   # item_repo and session
 
-  async def _add_item_or_raise(self, item_obj: Item) -> Item:
+  async def _create_item_or_raise(self, item_obj: Item) -> Item:
     try:
-      return await self.item_repo.add_item(item_obj)
+      return await self.item_repo.create_item(item_obj)
 
     except IntegrityError as exc:
       await self.session.rollback()
