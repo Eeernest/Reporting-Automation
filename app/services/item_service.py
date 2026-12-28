@@ -51,7 +51,9 @@ class ItemService:
       execution_date=execution_date
     )
 
-    added_status_history_obj = await self._add_status_history_or_raise(status_history_obj)
+    added_status_history_obj = await self._create_status_history_or_raise(
+      status_history_obj
+    )
 
     await self._commit_or_raise(
       item_obj=added_item_obj,
@@ -82,7 +84,9 @@ class ItemService:
       execution_date=execution_date
     )
 
-    added_status_history_obj = await self._add_status_history_or_raise(status_history_obj)
+    added_status_history_obj = await self._create_status_history_or_raise(
+      status_history_obj
+    )
 
     await self._commit_or_raise(
       item_obj=item_obj,
@@ -181,12 +185,12 @@ class ItemService:
 
       raise e.DatabaseIntegrityError() from exc
 
-  async def _add_status_history_or_raise(
+  async def _create_status_history_or_raise(
     self,
     status_history_obj: ItemStatusHistory
   ) -> ItemStatusHistory:
     try:
-      return await self.item_repo.add_status_history(status_history_obj)
+      return await self.item_repo.create_status_history(status_history_obj)
 
     except IntegrityError as exc:
       await self.session.rollback()
