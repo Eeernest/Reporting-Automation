@@ -103,16 +103,18 @@ async def test_register_item_add_status_history_database_error(
 
 @pytest.mark.anyio
 @pytest.mark.unit
-async def test_get_client_success(
+async def test_get_item_success(
   mock_item_repo,
   unit_item_service,
   unit_item_obj,
+  unit_client_obj
 ):
-  mock_item_repo.get_by_id_and_owner.return_value = unit_item_obj
+  mock_item_repo.get_by_id_for_user.return_value = unit_item_obj
 
   result = await unit_item_service.get_item(
     unit_item_obj.id,
     unit_item_obj.project_id,
+    unit_client_obj.user_id
   )
 
   assert result == unit_item_obj
@@ -120,10 +122,10 @@ async def test_get_client_success(
 @pytest.mark.anyio
 @pytest.mark.unit
 async def test_get_client_not_found_error(mock_item_repo, unit_item_service):
-  mock_item_repo.get_by_id_and_owner.return_value = None
+  mock_item_repo.get_by_id_for_user.return_value = None
 
   with pytest.raises(e.ItemNotFoundError) as exc:
-    await unit_item_service.get_item(13213, 34)
+    await unit_item_service.get_item(13213, 34 ,32)
 
   assert isinstance(exc.value, e.ItemNotFoundError)
   assert exc.value.detail == e.ItemNotFoundError.detail
