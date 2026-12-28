@@ -95,27 +95,29 @@ async def test_create_status_history(integ_item_repo, integ_item_status_obj):
   assert result == integ_item_status_obj
 
 
-# get_status_history_by_id_and_owner
+# get_by_id_for_item
 
 @pytest.mark.anyio
 @pytest.mark.integration
-async def test_get_status_history_by_id_and_owner_success(
+async def test_get_by_id_for_item_success(
   integ_item_repo,
-  commited_item_status_obj
+  commited_item_status_obj,
+  registered_client_obj
 ):
-  result = await integ_item_repo.get_status_history_by_id_and_owner(
+  result = await integ_item_repo.get_by_id_for_item(
     commited_item_status_obj.id,
-    commited_item_status_obj.item_id
+    commited_item_status_obj.item_id,
+    registered_client_obj.user_id
   )
 
   assert result == commited_item_status_obj
 
 @pytest.mark.anyio
 @pytest.mark.integration
-async def test_get_satus_history_by_id_and_owner_return_none_success(
+async def test_get_by_id_for_item_return_none_success(
   integ_item_repo
 ):
-  result = await integ_item_repo.get_status_history_by_id_and_owner(21, 13)
+  result = await integ_item_repo.get_by_id_for_item(21, 13, 42)
 
   assert result is None
 
@@ -150,12 +152,17 @@ async def test_get_all_status_histories_by_owner_return_empty_list_success(
 
 @pytest.mark.anyio
 @pytest.mark.integration
-async def test_delete_status_history_success(integ_item_repo, commited_item_status_obj):
+async def test_delete_status_history_success(
+  integ_item_repo,
+  commited_item_status_obj,
+  registered_client_obj
+):
   await integ_item_repo.delete_status_history(commited_item_status_obj)
 
-  result = await integ_item_repo.get_status_history_by_id_and_owner(
+  result = await integ_item_repo.get_by_id_for_item(
     commited_item_status_obj.id,
-    commited_item_status_obj.item_id
+    commited_item_status_obj.item_id,
+    registered_client_obj.user_id
   )
 
   assert result is None
