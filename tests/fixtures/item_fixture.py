@@ -65,7 +65,7 @@ def integ_item_obj(registered_project_obj):
 
 @pytest.fixture
 async def integ_item_status_obj(integ_item_repo, integ_item_obj):
-  added_item_obj = await integ_item_repo.add_item(integ_item_obj)
+  added_item_obj = await integ_item_repo.create_item(integ_item_obj)
 
   return ItemStatusHistory(
     item_id=added_item_obj.id,
