@@ -96,18 +96,20 @@ async def delete_item(item: VerifiedItemDep, service: ItemServiceDep):
 # ItemStatusHistory Model
 
 @router.get(
-  "/projects/{project_id}/items/{item_id}/status_history/{status_history_id}",
+  "/items/{item_id}/statuses/{status_id}",
   response_model=s.GetStatusHistoryResponse,
   status_code=status.HTTP_200_OK
 )
 async def get_status_history(
-  status_history_id: int,
-  item: VerifiedItemDep,
+  status_id: int,
+  item_id: int,
+  user: CurrentUserDep,
   service: ItemServiceDep
 ):
   return await service.get_status_history(
-    status_history_id=status_history_id,
-    item_id=item.id
+    status_id=status_id,
+    item_id=item_id,
+    user_id=user.id
   )
 
 @router.get(
