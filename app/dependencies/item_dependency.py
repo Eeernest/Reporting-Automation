@@ -26,13 +26,15 @@ async def get_verified_item(
   return await service.get_item(item_id, project.id, user.id)
 
 async def get_status_history(
-  item: VerifiedItemDep,
-  status_history_id: int,
+  status_id: int,
+  item_id: int,
+  user: CurrentUserDep,
   service: ItemServiceDep
 ) -> ItemStatusHistory:
   return await service.get_status_history(
-    item_id=item.id,
-    status_history_id=status_history_id
+    status_id=status_id,
+    item_id=item_id,
+    user_id=user.id
   )
 
 
