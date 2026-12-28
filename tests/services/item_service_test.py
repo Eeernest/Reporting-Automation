@@ -19,7 +19,7 @@ async def test_register_item_success(
   unit_item_status_obj
 ):
   mock_item_repo.create_item.return_value = unit_item_obj
-  mock_item_repo.add_status_history.return_value = unit_item_status_obj
+  mock_item_repo.create_status_history.return_value = unit_item_status_obj
 
   mock_item_session.commit.return_value = None
 
@@ -76,7 +76,7 @@ async def test_register_item_add_status_history_database_error(
   unit_item_status_obj
 ):
   mock_item_repo.create_item.return_value = unit_item_obj
-  mock_item_repo.add_status_history.side_effect = IntegrityError(
+  mock_item_repo.create_status_history.side_effect = IntegrityError(
     "stmt",
     "params",
     "unknown_error"
@@ -167,7 +167,7 @@ async def test_change_item_status_success(
 ):
   unit_item_status_obj.item_status = "Kitchen"
   
-  mock_item_repo.add_status_history.return_value = unit_item_status_obj
+  mock_item_repo.create_status_history.return_value = unit_item_status_obj
   mock_item_session.commit.return_value = None
 
   result = await unit_item_service.change_item_status(
@@ -200,7 +200,7 @@ async def test_change_item_status_add_status_history_failure(
   unit_item_service,
   unit_item_obj
 ):
-  mock_item_repo.add_status_history.side_effect = IntegrityError(
+  mock_item_repo.create_status_history.side_effect = IntegrityError(
     "stmt",
     "paramse",
     "db_error"
@@ -226,7 +226,7 @@ async def test_change_item_status_commit_failure(
 ):
   unit_item_status_obj.item_status = "Kitchen"
   
-  mock_item_repo.add_status_history.return_value = unit_item_status_obj
+  mock_item_repo.create_status_history.return_value = unit_item_status_obj
   mock_item_session.commit.side_effect = IntegrityError(
     "stmt",
     "params",
