@@ -10,6 +10,9 @@ import app.core.exceptions as e
 @pytest.mark.anyio
 @pytest.mark.integration
 async def test_register_item_success(integ_item_router, registered_project_obj):
+  client = registered_project_obj.client_id
+  project = registered_project_obj.id
+  
   request = {
     "name": "test item",
     "item_type": "Wardrobe",
@@ -19,7 +22,7 @@ async def test_register_item_success(integ_item_router, registered_project_obj):
   }
 
   result = await integ_item_router.post(
-    f"/projects/{registered_project_obj.id}/items",
+    f"/clients/{client}/projects/{project}/items",
     json=request
   )
   
@@ -37,6 +40,9 @@ async def test_register_item_credentials_validation_error(
   integ_item_router,
   registered_project_obj
 ):
+  client = registered_project_obj.client_id
+  project = registered_project_obj.id
+  
   request = {
     "name": "a" * 101,
     "item_type": "invalid_item_type",
@@ -46,7 +52,7 @@ async def test_register_item_credentials_validation_error(
   }
 
   result = await integ_item_router.post(
-    f"/projects/{registered_project_obj.id}/items",
+    f"/clients/{client}/projects/{project}/items",
     json=request
   )
   
@@ -109,8 +115,8 @@ async def test_list_items_success(integ_item_router, registered_project_obj):
   "description": "test description"
   }
 
-  saved_item = await integ_item_router.post(
-    f"/projects/{project}/items",
+  await integ_item_router.post(
+    f"/clients/{client}/projects/{project}/items",
     json=request
   )
 
