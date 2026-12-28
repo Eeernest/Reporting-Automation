@@ -9,7 +9,7 @@ router = APIRouter()
 # Item Model
 
 @router.post(
-  "/projects/{project_id}/items",
+  "/clients/{client_id}/projects/{project_id}/items",
   response_model=s.RegisterItemResponse,
   status_code=status.HTTP_201_CREATED
 )
