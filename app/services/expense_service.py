@@ -36,6 +36,22 @@ class ExpenseService:
 
     return added_expense_obj
 
+  async def get_expense(
+    self,
+    expense_id: int,
+    project_id: int,
+    user_id: int,
+    item_id: int | None = None
+  ) -> Expense:
+    return await self._get_expense_or_raise(expense_id, project_id, user_id, item_id)
+
+  async def get_all_expenses(
+    self,
+    project_id: int,
+    item_id: int | None = None
+  ) -> list[Expense]:
+    return await self.expense_repo.get_all_by_owner(project_id, item_id)
+
   async def update_expense(
     self,
     expense_obj: Expense,
@@ -52,21 +68,6 @@ class ExpenseService:
 
     await self._commit_expense_or_raise(expense_obj=None)
 
-  async def get_expense(
-    self,
-    expense_id: int,
-    project_id: int,
-    item_id: int | None = None
-  ) -> Expense:
-    return await self._get_expense_or_raise(expense_id, project_id, item_id)
-
-  async def get_all_expenses(
-    self,
-    project_id: int,
-    item_id: int | None = None
-  ) -> list[Expense]:
-    return await self.expense_repo.get_all_by_owner(project_id, item_id)
-
 
   # Helper Methods
 
@@ -76,11 +77,13 @@ class ExpenseService:
     self,
     expense_id: int,
     project_id: int,
+    user_id: int,
     item_id: int | None = None
   ) -> Expense:
-    expense_obj = await self.expense_repo.get_by_id_and_owner(
+    expense_obj = await self.expense_repo.get_by_id_for_user(
       expense_id,
       project_id,
+      user_id,
       item_id
     )
 
