@@ -49,38 +49,27 @@ async def list_expenses(
     item_id=item_id
   )
 
-# @router.get(
-#   "/projects/{project_id}/expenses",
-#   response_model=list[s.GetExpenseResponse],
-#   status_code=status.HTTP_200_OK
-# )
-# async def get_all_expenses(
-#   project: VerifiedProjectDep,
-#   service: ExpenseServiceDep
-# ):
-#   return await service.get_all_expenses(project_id=project.id)
+@router.patch(
+  "/projects/{project_id}/expenses/{expense_id}",
+  response_model=s.UpdateExpenseResponse,
+  status_code=status.HTTP_200_OK
+)
+async def update_expesnse(
+  expense: VerifiedExpenseDep,
+  request: s.UpdateExpenseRequest,
+  service: ExpenseServiceDep
+):
+  return await service.update_expense(
+    expense_obj=expense,
+    update_data=request.model_dump(exclude_unset=True)
+  )
 
-# @router.patch(
-#   "/projects/{project_id}/expenses/{expense_id}",
-#   response_model=s.UpdateExpenseResponse,
-#   status_code=status.HTTP_200_OK
-# )
-# async def update_expesnse(
-#   expense: VerifiedExpenseDep,
-#   request: s.UpdateExpenseRequest,
-#   service: ExpenseServiceDep
-# ):
-#   return await service.update_expense(
-#     expense_obj=expense,
-#     update_data=request.model_dump(exclude_unset=True)
-#   )
-
-# @router.delete(
-#   "/projects/{project_id}/expenses/{expense_id}",
-#   status_code=status.HTTP_204_NO_CONTENT
-# )
-# async def delete_expense(
-#   expense: VerifiedExpenseDep,
-#   service: ExpenseServiceDep
-# ):
-#   return await service.delete_expense(expense)
+@router.delete(
+  "/projects/{project_id}/expenses/{expense_id}",
+  status_code=status.HTTP_204_NO_CONTENT
+)
+async def delete_expense(
+  expense: VerifiedExpenseDep,
+  service: ExpenseServiceDep
+):
+  return await service.delete_expense(expense)

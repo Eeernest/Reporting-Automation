@@ -211,85 +211,85 @@ async def test_list_expenses_return_empty_list_success(
   assert data == []
 
 
-# # update_expense
+# update_expense
 
-# @pytest.mark.anyio
-# @pytest.mark.integration
-# async def test_update_expense_for_project(
-#   integ_expense_router,
-#   registered_expense_obj,
-#   registered_project_obj
-# ):
-#   request = {"amount": 123321.32}
+@pytest.mark.anyio
+@pytest.mark.integration
+async def test_update_expense_for_project(
+  integ_expense_router,
+  registered_expense_obj,
+  registered_project_obj
+):
+  request = {"amount": 123321.32}
 
-#   result = await integ_expense_router.patch(
-#     f"/projects/{registered_project_obj.id}/expenses/{registered_expense_obj.id}",
-#     json=request
-#   )
+  result = await integ_expense_router.patch(
+    f"/projects/{registered_project_obj.id}/expenses/{registered_expense_obj.id}",
+    json=request
+  )
 
-#   data = result.json()
+  data = result.json()
 
-#   assert result.status_code == status.HTTP_200_OK
-#   assert data["id"]
-#   assert data["project_id"]
-#   assert data["amount"]
+  assert result.status_code == status.HTTP_200_OK
+  assert data["id"]
+  assert data["project_id"]
+  assert data["amount"]
 
-# @pytest.mark.anyio
-# @pytest.mark.integration
-# async def test_udpate_expense_for_project_invalid_credentials_validation_error(
-#   integ_expense_router,
-#   registered_expense_obj,
-#   registered_project_obj
-# ):
-#   request = {
-#     "expense_type": "wrong_expense",
-#     "amount": 0.001
-#   }
+@pytest.mark.anyio
+@pytest.mark.integration
+async def test_udpate_expense_for_project_invalid_credentials_validation_error(
+  integ_expense_router,
+  registered_expense_obj,
+  registered_project_obj
+):
+  request = {
+    "expense_type": "wrong_expense",
+    "amount": 0.001
+  }
 
-#   result = await integ_expense_router.patch(
-#     f"/projects/{registered_project_obj.id}/expenses/{registered_expense_obj.id}",
-#     json=request
-#   )
+  result = await integ_expense_router.patch(
+    f"/projects/{registered_project_obj.id}/expenses/{registered_expense_obj.id}",
+    json=request
+  )
 
-#   data = result.json()
+  data = result.json()
 
-#   assert result.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
-#   assert data["errors"][0]["field_name"] == "expense_type"
-#   assert data["errors"][1]["field_name"] == "amount"
+  assert result.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
+  assert data["errors"][0]["field_name"] == "expense_type"
+  assert data["errors"][1]["field_name"] == "amount"
 
-# @pytest.mark.anyio
-# @pytest.mark.integration
-# async def test_update_expense_for_project_no_field_provided_error(
-#   integ_expense_router,
-#   registered_expense_obj,
-#   registered_project_obj
-# ):
-#   request = {}
+@pytest.mark.anyio
+@pytest.mark.integration
+async def test_update_expense_for_project_no_field_provided_error(
+  integ_expense_router,
+  registered_expense_obj,
+  registered_project_obj
+):
+  request = {}
 
-#   result = await integ_expense_router.patch(
-#     f"/projects/{registered_project_obj.id}/expenses/{registered_expense_obj.id}",
-#     json=request
-#   )
+  result = await integ_expense_router.patch(
+    f"/projects/{registered_project_obj.id}/expenses/{registered_expense_obj.id}",
+    json=request
+  )
 
-#   data = result.json()
+  data = result.json()
 
-#   assert result.status_code == status.HTTP_400_BAD_REQUEST
-#   assert data["detail"] == e.NoFieldProvidedError.detail
+  assert result.status_code == status.HTTP_400_BAD_REQUEST
+  assert data["detail"] == e.NoFieldProvidedError.detail
 
 
 
-# # delete_expense
+# delete_expense
 
-# @pytest.mark.anyio
-# @pytest.mark.integration
-# async def test_delete_expense_for_project_success(
-#   integ_expense_router,
-#   registered_expense_obj
-# ):
-#   expense = registered_expense_obj
+@pytest.mark.anyio
+@pytest.mark.integration
+async def test_delete_expense_for_project_success(
+  integ_expense_router,
+  registered_expense_obj
+):
+  expense = registered_expense_obj
 
-#   result = await integ_expense_router.delete(
-#     f"/projects/{expense.project_id}/expenses/{expense.id}"
-#   )
+  result = await integ_expense_router.delete(
+    f"/projects/{expense.project_id}/expenses/{expense.id}"
+  )
 
-#   assert result.status_code == status.HTTP_204_NO_CONTENT
+  assert result.status_code == status.HTTP_204_NO_CONTENT
