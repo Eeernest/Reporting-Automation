@@ -55,7 +55,7 @@ async def list_items(project: VerifiedProjectDep, service: ItemServiceDep):
   return await service.list_items(project_id=project.id)
 
 @router.patch(
-  "/projects/{project_id}/items/{item_id}/status_history",
+  "/projects/{project_id}/items/{item_id}/statuses",
   response_model=s.ChangeItemStatusResponse,
   status_code=status.HTTP_200_OK
 )
