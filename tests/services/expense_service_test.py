@@ -108,21 +108,53 @@ async def test_get_expense_not_found_error(mock_expense_repo, unit_expense_servi
   assert exc.value.detail == e.ExpenseNotFoundError.detail
 
 
-# get_all_expenses
+# list_expenses
 
 @pytest.mark.anyio
 @pytest.mark.unit
-async def test_get_all_expenses_success(
+async def test_list_expenses_success(
   mock_expense_repo,
   unit_expense_service,
   unit_expense_obj
 ):
-  mock_expense_repo.get_all_by_owner.return_value = [unit_expense_obj]
+  mock_expense_repo.list_expenses_for_user.return_value = [unit_expense_obj]
 
-  result = await unit_expense_service.get_all_expenses(unit_expense_obj.project_id)
+  result = await unit_expense_service.list_expenses(
+    unit_expense_obj.project_id,
+    unit_expense_obj.item_id
+  )
 
   assert len(result) == 1
   assert result[0] == unit_expense_obj
+
+@pytest.mark.anyio
+@pytest.mark.unit
+async def test_list_expenses_no_item_id_success(
+  mock_expense_repo,
+  unit_expense_service,
+  unit_expense_obj
+):
+  unit_expense_obj.item_id = None
+
+  mock_expense_repo.list_expenses_for_user.return_value = [unit_expense_obj]
+
+  result = await unit_expense_service.list_expenses(unit_expense_obj.project_id)
+
+  assert len(result) == 1
+  assert result[0] == unit_expense_obj
+
+@pytest.mark.anyio
+@pytest.mark.unit
+async def test_list_expenses_return_empty_list_success(
+  mock_expense_repo,
+  unit_expense_service
+):
+  mock_expense_repo.list_expenses_for_user.return_value = []
+
+  result = await unit_expense_service.list_expenses(4320)
+
+  assert len(result) == 0
+  assert result == []
 
 
 # update_expense
