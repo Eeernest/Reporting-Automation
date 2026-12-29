@@ -55,6 +55,76 @@ async def test_register_expense_database_error(
   assert exc.value.detail == e.DatabaseIntegrityError.detail
 
 
+# get_expense
+
+@pytest.mark.anyio
+@pytest.mark.unit
+async def test_get_expense_success(
+  mock_expense_repo,
+  unit_expense_service,
+  unit_expense_obj,
+  unit_client_obj
+):
+  mock_expense_repo.get_by_id_for_user.return_value = unit_expense_obj
+
+  result = await unit_expense_service.get_expense(
+    expense_id=unit_expense_obj.id,
+    project_id=unit_expense_obj.project_id,
+    user_id=unit_client_obj.user_id,
+    item_id=unit_expense_obj.item_id
+  )
+
+  assert result == unit_expense_obj
+
+@pytest.mark.anyio
+@pytest.mark.unit
+async def test_get_expense_no_item_id_success(
+  mock_expense_repo,
+  unit_expense_service,
+  unit_expense_obj,
+  unit_client_obj
+):
+  unit_expense_obj.item_id = None
+  
+  mock_expense_repo.get_by_id_for_user.return_value = unit_expense_obj
+
+  result = await unit_expense_service.get_expense(
+    expense_id=unit_expense_obj.id,
+    project_id=unit_expense_obj.project_id,
+    user_id=unit_client_obj.user_id
+  )
+
+  assert result == unit_expense_obj
+
+@pytest.mark.anyio
+@pytest.mark.unit
+async def test_get_expense_not_found_error(mock_expense_repo, unit_expense_service):
+  mock_expense_repo.get_by_id_for_user.return_value = None
+
+  with pytest.raises(e.ExpenseNotFoundError) as exc:
+    await unit_expense_service.get_expense(1231, 213, 12)
+
+  assert isinstance(exc.value, e.ExpenseNotFoundError)
+  assert exc.value.detail == e.ExpenseNotFoundError.detail
+
+
+# get_all_expenses
+
+@pytest.mark.anyio
+@pytest.mark.unit
+async def test_get_all_expenses_success(
+  mock_expense_repo,
+  unit_expense_service,
+  unit_expense_obj
+):
+  mock_expense_repo.get_all_by_owner.return_value = [unit_expense_obj]
+
+  result = await unit_expense_service.get_all_expenses(unit_expense_obj.project_id)
+
+  assert len(result) == 1
+  assert result[0] == unit_expense_obj
+
+
 # update_expense
 
 @pytest.mark.anyio
@@ -144,70 +214,3 @@ async def test_delete_expense_database_integrity_error(
 
   assert isinstance(exc.value, e.DatabaseIntegrityError)
   assert exc.value.detail == e.DatabaseIntegrityError.detail
-
-
-# get_expense
-
-@pytest.mark.anyio
-@pytest.mark.unit
-async def test_get_expense_success(
-  mock_expense_repo,
-  unit_expense_service,
-  unit_expense_obj
-):
-  mock_expense_repo.get_by_id_and_owner.return_value = unit_expense_obj
-
-  result = await unit_expense_service.get_expense(
-    unit_expense_obj.id,
-    unit_expense_obj.project_id,
-    unit_expense_obj.item_id
-  )
-
-  assert result == unit_expense_obj
-
-@pytest.mark.anyio
-@pytest.mark.unit
-async def test_get_expense_no_item__id_success(
-  mock_expense_repo,
-  unit_expense_service,
-  unit_expense_obj
-):
-  unit_expense_obj.item_id = None
-  
-  mock_expense_repo.get_by_id_and_owner.return_value = unit_expense_obj
-
-  result = await unit_expense_service.get_expense(
-    unit_expense_obj.id,
-    unit_expense_obj.project_id,
-    unit_expense_obj.item_id
-  )
-
-  assert result == unit_expense_obj
-
-@pytest.mark.anyio
-@pytest.mark.unit
-async def test_get_expense_not_found_error(mock_expense_repo, unit_expense_service):
-  mock_expense_repo.get_by_id_and_owner.return_value = None
-
-  with pytest.raises(e.ExpenseNotFoundError) as exc:
-    await unit_expense_service.get_expense(1231, 213, 12)
-
-  assert isinstance(exc.value, e.ExpenseNotFoundError)
-  assert exc.value.detail == e.ExpenseNotFoundError.detail
-
-
-# get_all_expenses
-
-@pytest.mark.anyio
-@pytest.mark.unit
-async def test_get_all_expenses_success(
-  mock_expense_repo,
-  unit_expense_service,
-  unit_expense_obj
-):
-  mock_expense_repo.get_all_by_owner.return_value = [unit_expense_obj]
-
-  result = await unit_expense_service.get_all_expenses(unit_expense_obj.project_id)
-
-  assert len(result) == 1
-  assert result[0] == unit_expense_obj
