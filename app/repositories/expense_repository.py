@@ -46,20 +46,18 @@ class ExpenseRepository:
 
     return result.scalar_one_or_none()
 
-  async def get_all_by_owner(
+  async def list_expenses_for_user(
     self,
     project_id: int,
     item_id: int | None = None
   ) -> list[Expense]:
     stmt = (
       select(Expense)
-      .where(
-        Expense.project_id == project_id
-      )
+      .where(Expense.project_id == project_id)
     )
 
     if item_id:
-      stmt.where(Expense.item_id == item_id)
+      stmt = stmt.where(Expense.item_id == item_id)
 
     result = await self.session.execute(stmt)
 
