@@ -1,7 +1,10 @@
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.models.client_model import Client
 from app.models.expense_model import Expense
+from app.models.item_model import Item
+from app.models.project_model import Project
 
 class ExpenseRepository:
   def __init__(self, session: AsyncSession):
@@ -18,22 +21,26 @@ class ExpenseRepository:
   async def delete_expense(self, expense_obj: Expense) -> None:
     await self.session.delete(expense_obj)
 
-  async def get_by_id_and_owner(
+  async def get_by_id_for_user(
     self,
     expense_id: int,
     project_id: int,
+    user_id: int,
     item_id: int | None = None
   ) -> Expense | None:
     stmt = (
       select(Expense)
+      .join(Project, Project.id == Expense.project_id)
+      .join(Client, Client.id == Project.id)
       .where(
         Expense.id == expense_id,
-        Expense.project_id == project_id,
+        Project.id == project_id,
+        Client.user_id == user_id
       )
     )
 
     if item_id:
-      stmt.where(Expense.item_id == item_id)
+      stmt.join(Item, Item.id == Expense.item_id).where(Item.id == item_id)
 
     result = await self.session.execute(stmt)
 
