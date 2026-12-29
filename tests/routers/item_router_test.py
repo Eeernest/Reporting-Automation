@@ -155,7 +155,7 @@ async def test_change_item_status_success(integ_item_router, registered_item_obj
   request = {"item_status": "Production"}
 
   result = await integ_item_router.patch(
-    f"/projects/{item.project_id}/items/{item.id}/status_history",
+    f"/projects/{item.project_id}/items/{item.id}/statuses",
     json=request
   )
 
@@ -177,7 +177,7 @@ async def test_change_item_status_alrady_assigned_error(
   request = {"item_status": item.item_status}
 
   result = await integ_item_router.patch(
-    f"/projects/{item.project_id}/items/{item.id}/status_history",
+    f"/projects/{item.project_id}/items/{item.id}/statuses",
     json=request
   )
 
