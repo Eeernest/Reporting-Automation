@@ -35,16 +35,9 @@ async def register_item(
   status_code=status.HTTP_200_OK
 )
 async def get_item(
-  item_id: int,
-  project_id: int,
-  user: CurrentUserDep,
-  service: ItemServiceDep
+  item: VerifiedItemDep
 ):
-  return await service.get_item(
-    item_id=item_id,
-    project_id=project_id,
-    user_id=user.id
-  )
+  return item
 
 @router.get(
   "/clients/{client_id}/projects/{project_id}/items",
