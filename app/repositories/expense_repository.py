@@ -9,7 +9,7 @@ class ExpenseRepository:
 
   # Main Methods
 
-  async def add_expense(self, expense_obj: Expense) -> Expense:
+  async def create_expense(self, expense_obj: Expense) -> Expense:
     self.session.add(expense_obj)
     await self.session.flush()
 
