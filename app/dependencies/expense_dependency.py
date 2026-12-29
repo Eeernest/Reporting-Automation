@@ -3,8 +3,7 @@ from typing import Annotated
 from fastapi import Depends
 
 from app.db.database import SessionDep
-from app.dependencies.item_dependency import VerifiedItemDep
-from app.dependencies.project_dependency import VerifiedProjectDep
+from app.dependencies.permit_dependency import CurrentUserDep
 from app.models.expense_model import Expense
 from app.repositories.expense_repository import ExpenseRepository
 from app.services.expense_service import ExpenseService
@@ -16,25 +15,18 @@ def get_expense_service(session: SessionDep):
 
   return ExpenseService(expense_repo, session)
 
-async def get_verified_project_expense(
+async def get_verified_expense(
   expense_id: int,
-  project: VerifiedProjectDep,
+  project_id: int,
+  user: CurrentUserDep,
   service: ExpenseServiceDep,
+  item_id: int | None = None
 ) -> Expense:
   return await service.get_expense(
     expense_id=expense_id,
-    project_id=project.id,
-  )
-
-async def get_verified_item_expense(
-    expense_id: int,
-    item: VerifiedItemDep,
-    service: ExpenseServiceDep
-) -> Expense:
-  return await service.get_expense(
-    expense_id=expense_id,
-    project_id=item.project_id,
-    item_id=item.id
+    project_id=project_id,
+    user_id=user.id,
+    item_id=item_id
   )
 
 
@@ -42,6 +34,4 @@ async def get_verified_item_expense(
 
 ExpenseServiceDep = Annotated[ExpenseService, Depends(get_expense_service)]
 
-VerifiedProjectExpenseDep = Annotated[Expense, Depends(get_verified_project_expense)]
-
-VerifiedItemExpenseDep = Annotated[Expense, Depends(get_verified_item_expense)]
+VerifiedExpenseDep = Annotated[Expense, Depends(get_verified_expense)]
