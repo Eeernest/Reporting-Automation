@@ -66,12 +66,15 @@ async def test_get_by_id_for_user_return_none(integ_expense_repo):
   assert result is None
 
 
-# get_all_by_owner
+# list_expenses_for_user
 
 @pytest.mark.anyio
 @pytest.mark.integration
-async def test_get_all_by_owner_success(integ_expense_repo, registered_expense_obj):
-  result = await integ_expense_repo.get_all_by_owner(
+async def test_list_expenses_for_user_success(
+  integ_expense_repo,
+  registered_expense_obj
+):
+  result = await integ_expense_repo.list_expenses_for_user(
     registered_expense_obj.project_id,
     registered_expense_obj.item_id
   )
@@ -81,21 +84,23 @@ async def test_get_all_by_owner_success(integ_expense_repo, registered_expense_o
 
 @pytest.mark.anyio
 @pytest.mark.integration
-async def test_get_all_by_owner_no_item_id_success(
+async def test_list_expenses_for_user_no_item_id_success(
   integ_expense_repo,
   registered_expense_obj
 ):
   registered_expense_obj.item_id = None
   
-  result = await integ_expense_repo.get_all_by_owner(registered_expense_obj.project_id)
+  result = await integ_expense_repo.list_expenses_for_user(
+    registered_expense_obj.project_id
+  )
 
   assert len(result) == 1
   assert result[0] == registered_expense_obj
 
 @pytest.mark.anyio
 @pytest.mark.integration
-async def test_get_all_by_owner_return_empty_list_success(integ_expense_repo):
-  result = await integ_expense_repo.get_all_by_owner(5, 8)
+async def test_list_expenses_for_user_return_empty_list_success(integ_expense_repo):
+  result = await integ_expense_repo.list_expenses_for_user(321, 32)
 
   assert len(result) == 0
   assert result == []
