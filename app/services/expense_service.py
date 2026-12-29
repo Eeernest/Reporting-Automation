@@ -43,14 +43,19 @@ class ExpenseService:
     user_id: int,
     item_id: int | None = None
   ) -> Expense:
-    return await self._get_expense_or_raise(expense_id, project_id, user_id, item_id)
+    return await self._get_expense_or_raise(
+      expense_id=expense_id,
+      project_id=project_id,
+      user_id=user_id,
+      item_id=item_id
+    )
 
-  async def get_all_expenses(
+  async def list_expenses(
     self,
     project_id: int,
     item_id: int | None = None
   ) -> list[Expense]:
-    return await self.expense_repo.get_all_by_owner(project_id, item_id)
+    return await self.expense_repo.list_expenses_for_user(project_id, item_id)
 
   async def update_expense(
     self,
@@ -81,10 +86,10 @@ class ExpenseService:
     item_id: int | None = None
   ) -> Expense:
     expense_obj = await self.expense_repo.get_by_id_for_user(
-      expense_id,
-      project_id,
-      user_id,
-      item_id
+      expense_id=expense_id,
+      project_id=project_id,
+      user_id=user_id,
+      item_id=item_id
     )
 
     if not expense_obj:
