@@ -30,7 +30,7 @@ class ExpenseService:
       amount=amount
     )
 
-    added_expense_obj = await self._add_expense_or_raise(expense_obj)
+    added_expense_obj = await self._create_expense_or_raise(expense_obj)
 
     await self._commit_expense_or_raise(added_expense_obj)
 
@@ -92,9 +92,9 @@ class ExpenseService:
 
   # expense_repo and session
 
-  async def _add_expense_or_raise(self, expense_obj: Expense) -> Expense:
+  async def _create_expense_or_raise(self, expense_obj: Expense) -> Expense:
     try:
-      return await self.expense_repo.add_expense(expense_obj)
+      return await self.expense_repo.create_expense(expense_obj)
 
     except IntegrityError as exc:
       await self.session.rollback()
