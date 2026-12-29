@@ -15,7 +15,7 @@ async def test_register_expense_success(
   unit_expense_service,
   unit_expense_obj,
 ):
-  mock_expense_repo.add_expense.return_value = unit_expense_obj
+  mock_expense_repo.create_expense.return_value = unit_expense_obj
   mock_expense_session.commit.return_value = None
 
   result = await unit_expense_service.register_expense(
@@ -35,7 +35,7 @@ async def test_register_expense_database_error(
   unit_expense_service,
   unit_expense_obj,
 ):
-  mock_expense_repo.add_expense.side_effect = IntegrityError(
+  mock_expense_repo.create_expense.side_effect = IntegrityError(
     "stmt",
     "params",
     "unknown_error"
