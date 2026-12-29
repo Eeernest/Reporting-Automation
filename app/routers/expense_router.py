@@ -1,14 +1,13 @@
 from fastapi import APIRouter, status
 
 from app.dependencies.expense_dependency import ExpenseServiceDep, VerifiedExpenseDep
-from app.dependencies.permit_dependency import CurrentUserDep
 from app.dependencies.project_dependency import VerifiedProjectDep
 import app.schemas.expense_schema as s
 
 router = APIRouter()
 
 @router.post(
-  "/projects/{project_id}/expenses",
+  "/clients/{client_id}/projects/{project_id}/expenses",
   response_model=s.RegisterExpenseResponse,
   status_code=status.HTTP_201_CREATED
 )
@@ -34,6 +33,21 @@ async def get_expense(
   expense: VerifiedExpenseDep
 ):
   return expense
+
+@router.get(
+  "/clients/{client_id}/projects/{project_id}/expenses",
+  response_model=list[s.GetExpenseResponse],
+  status_code=status.HTTP_200_OK
+)
+async def list_expenses(
+  project: VerifiedProjectDep,
+  service: ExpenseServiceDep,
+  item_id: int | None = None
+):
+  return await service.list_expenses(
+    project_id=project.id,
+    item_id=item_id
+  )
 
 # @router.get(
 #   "/projects/{project_id}/expenses",
