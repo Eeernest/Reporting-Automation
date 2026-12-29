@@ -31,7 +31,7 @@ class ExpenseRepository:
     stmt = (
       select(Expense)
       .join(Project, Project.id == Expense.project_id)
-      .join(Client, Client.id == Project.id)
+      .join(Client, Client.id == Project.client_id)
       .where(
         Expense.id == expense_id,
         Project.id == project_id,
@@ -40,7 +40,7 @@ class ExpenseRepository:
     )
 
     if item_id:
-      stmt.join(Item, Item.id == Expense.item_id).where(Item.id == item_id)
+      stmt = stmt.join(Item, Item.id == Expense.item_id).where(Item.id == item_id)
 
     result = await self.session.execute(stmt)
 
