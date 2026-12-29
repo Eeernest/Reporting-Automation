@@ -32,16 +32,9 @@ async def register_project(
   status_code=status.HTTP_200_OK
 )
 async def get_project(
-  project_id: int,
-  client_id: int,
-  user: CurrentUserDep,
-  service: ProjectServiceDep
+  project: VerifiedProjectDep
 ):
-  return await service.get_project(
-    project_id=project_id,
-    client_id=client_id,
-    user_id=user.id,
-  )
+  return project
 
 @router.get(
   "/clients/{client_id}/projects",
