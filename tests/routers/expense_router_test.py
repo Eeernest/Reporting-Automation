@@ -11,13 +11,17 @@ async def test_register_expense_success(
   integ_expense_router,
   registered_project_obj,
 ):
+  client_id = registered_project_obj.client_id
+  project_id = registered_project_obj.id
+
+  
   request = {
     "expense_type": "Logistics",
     "amount": 2585.23
   }
 
   result = await integ_expense_router.post(
-    f"/projects/{registered_project_obj.id}/expenses",
+    f"/clients/{client_id}/projects/{project_id}/expenses",
     json=request
   )
 
@@ -36,13 +40,16 @@ async def test_register_expense_credentials_validation_error(
   integ_expense_router,
   registered_project_obj,
 ):
+  client_id = registered_project_obj.client_id
+  project_id = registered_project_obj.id
+  
   request = {
     "expense_type": "Invalid Expense",
     "amount": -1234.1231
   }
 
   result = await integ_expense_router.post(
-    f"/projects/{registered_project_obj.id}/expenses",
+    f"/clients/{client_id}/projects/{project_id}/expenses",
     json=request
   )
 
@@ -116,50 +123,92 @@ async def test_get_expense_not_found_error(integ_expense_router):
   assert data["detail"] == e.ExpenseNotFoundError.detail
 
 
-# # get_all_expenses
+# list_expenses
 
-# @pytest.mark.anyio
-# @pytest.mark.integration
-# async def test_get_all_expenses_for_project_success(
-#   integ_expense_router,
-#   registered_project_obj
-# ):
-#   request = {
-#     "expense_type": "Logistics",
-#     "amount": 2585.23
-#   }
-
-#   await integ_expense_router.post(
-#     f"/projects/{registered_project_obj.id}/expenses",
-#     json=request
-#   )
+@pytest.mark.anyio
+@pytest.mark.integration
+async def test_list_expenses_success(
+  integ_expense_router,
+  registered_project_obj
+):
+  client_id = registered_project_obj.client_id
+  project_id = registered_project_obj
   
-#   result = await integ_expense_router.get(
-#     f"/projects/{registered_project_obj.id}/expenses"
-#   )
+  request = {
+    "expense_type": "Logistics",
+    "amount": 2585.23
+  }
 
-#   data = result.json()
+  await integ_expense_router.post(
+    f"/clients/{client_id}/projects/{project_id}/expenses",
+    json=request
+  )
+  
+  result = await integ_expense_router.get(
+    f"/clients/{client_id}/projects/{project_id}/expenses"
+  )
 
-#   assert result.status_code == status.HTTP_200_OK
-#   assert len(data) == 1
-#   assert data[0]["id"]
-#   assert data[0]["project_id"]
-#   assert data[0]["item_id"] is None
-#   assert data[0]["expense_type"]
-#   assert data[0]["amount"]
+  data = result.json()
 
-# @pytest.mark.anyio
-# @pytest.mark.integration
-# async def test_get_all_expenses_for_project_return_empty_list_success(
-#   integ_expense_router
-# ):
-#   result = await integ_expense_router.get(f"/projects/{12345}/expenses")
+  assert result.status_code == status.HTTP_200_OK
+  assert len(data) == 1
+  assert data[0]["id"]
+  assert data[0]["project_id"]
+  assert data[0]["item_id"] is None
+  assert data[0]["expense_type"]
+  assert data[0]["amount"]
 
-#   data = result.json()
+@pytest.mark.anyio
+@pytest.mark.integration
+async def test_list_expenses_with_item_id_success(
+  integ_expense_router,
+  registered_project_obj,
+  registered_expense_obj
+):
+  client_id = registered_project_obj.client_id
+  project_id = registered_project_obj
 
-#   assert result.status_code == status.HTTP_200_OK
-#   assert len(data) == 0
-#   assert data == []
+  params = {"item_id": registered_expense_obj.item_id}
+  
+  request = {
+    "expense_type": "Logistics",
+    "amount": 2585.23
+  }
+
+  await integ_expense_router.post(
+    f"/clients/{client_id}/projects/{project_id}/expenses",
+    json=request
+  )
+  
+  result = await integ_expense_router.get(
+    f"/clients/{client_id}/projects/{project_id}/expenses",
+    params=params
+  )
+
+  data = result.json()
+
+  assert result.status_code == status.HTTP_200_OK
+  assert len(data) == 1
+  assert data[0]["id"]
+  assert data[0]["project_id"]
+  assert data[0]["item_id"]
+  assert data[0]["expense_type"]
+  assert data[0]["amount"]
+
+@pytest.mark.anyio
+@pytest.mark.integration
+async def test_list_expenses_return_empty_list_success(
+  integ_expense_router
+):
+  result = await integ_expense_router.get(
+    f"/clients/{123123}/projects/{12345}/expenses"
+  )
+
+  data = result.json()
+
+  assert result.status_code == status.HTTP_200_OK
+  assert len(data) == 0
+  assert data == []
 
 
 # # update_expense
