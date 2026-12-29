@@ -7,7 +7,7 @@ import app.core.exceptions as e
 
 @pytest.mark.anyio
 @pytest.mark.integration
-async def test_register_expense_for_project_success(
+async def test_register_expense_success(
   integ_expense_router,
   registered_project_obj,
 ):
@@ -32,7 +32,7 @@ async def test_register_expense_for_project_success(
 
 @pytest.mark.anyio
 @pytest.mark.integration
-async def test_register_expense_for_project_credentials_validation_error(
+async def test_register_expense_credentials_validation_error(
   integ_expense_router,
   registered_project_obj,
 ):

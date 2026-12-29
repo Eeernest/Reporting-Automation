@@ -12,14 +12,16 @@ router = APIRouter()
   response_model=s.RegisterExpenseResponse,
   status_code=status.HTTP_201_CREATED
 )
-async def register_expense_for_project(
+async def register_expense(
   project: VerifiedProjectDep,
   request: s.RegisterExpenseRequest,
   service: ExpenseServiceDep,
+  item_id: int | None = None
 ):
   return await service.register_expense(
     project_id=project.id,
     expense_type=request.expense_type,
+    item_id=item_id,
     amount=request.amount
   )
 
