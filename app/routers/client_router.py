@@ -30,11 +30,9 @@ async def register_client(
   status_code=status.HTTP_200_OK
 )
 async def get_client(
-  current_user: CurrentUserDep,
-  client_id: int,
-  service: ClientServiceDep
+  client: VerifiedClientDep
 ):
-  return await service.get_client(client_id, current_user.id)
+  return client
 
 @router.get(
   "/clients",
