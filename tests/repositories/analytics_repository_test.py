@@ -1,3 +1,4 @@
+from datetime import date, timedelta
 from decimal import Decimal
 
 import pytest
@@ -57,73 +58,104 @@ async def test_get_project_profit_return_negative_number_success(
   assert result["profit"] < 0
 
 
-# # get_prev_month_projects_profit
+# list_project_profits
 
-# @pytest.mark.anyio
-# @pytest.mark.integration
-# async def test_get_prev_month_projects_profit_success(
-#   integ_analytics_repo,
-#   registered_prev_month_project_obj,
-#   registered_prev_month_item_obj,
-#   registered_prev_month_expense_obj
-# ):
-#   result = await integ_analytics_repo.get_prev_month_projects_profit(
-#     registered_prev_month_project_obj.user_id
-#   )
+@pytest.mark.anyio
+@pytest.mark.integration
+async def test_list_project_profits_with_dates_success(
+  integ_analytics_repo,
+  registered_client_obj,
+  registered_prev_month_project_obj,
+  registered_prev_month_item_obj,
+  registered_prev_month_expense_obj
+):
+  today = date.today()
+  first_of_current_month = today.replace(day=1)
+  last_of_prev_month = first_of_current_month - timedelta(days=1)
+  first_of_prev_month = last_of_prev_month.replace(day=1)
 
-#   profit = registered_prev_month_item_obj.value - registered_prev_month_expense_obj.amount
+  
+  result = await integ_analytics_repo.list_project_profits(
+    user_id=registered_client_obj.user_id,
+    start_date=first_of_prev_month,
+    end_date=last_of_prev_month
+  )
 
-#   assert len(result) == 1
-#   assert result[0]["id"] == registered_prev_month_project_obj.id
-#   assert result[0]["name"] == registered_prev_month_project_obj.name
-#   assert result[0]["total_item_value"] == registered_prev_month_item_obj.value
-#   assert result[0]["total_expense_amount"] == registered_prev_month_expense_obj.amount
-#   assert result[0]["profit"] == profit
+  profit = registered_prev_month_item_obj.value - registered_prev_month_expense_obj.amount
 
-# @pytest.mark.anyio
-# @pytest.mark.integration
-# async def test_get_prev_month_projects_profit_return_zero_success(
-#   integ_analytics_repo,
-#   registered_prev_month_project_obj,
-#   registered_prev_month_item_obj,
-#   registered_prev_month_expense_obj
-# ):
-#   registered_prev_month_item_obj.value = None
-#   registered_prev_month_expense_obj.amount = None
+  assert len(result) == 2
+  assert result[0]["id"] == registered_prev_month_project_obj.id
+  assert result[0]["name"] == registered_prev_month_project_obj.name
+  assert result[0]["total_item_value"] == registered_prev_month_item_obj.value
+  assert result[0]["total_expense_amount"] == registered_prev_month_expense_obj.amount
+  assert result[0]["profit"] == profit
 
-#   result = await integ_analytics_repo.get_prev_month_projects_profit(
-#     registered_prev_month_project_obj.user_id
-#   )
+@pytest.mark.anyio
+@pytest.mark.integration
+async def test_list_project_profits_no_dates_success(
+  integ_analytics_repo,
+  registered_client_obj,
+  registered_project_obj,
+  registered_item_obj,
+  registered_expense_obj
+):
+  result = await integ_analytics_repo.list_project_profits(
+    user_id=registered_client_obj.user_id
+  )
 
-#   assert result[0]["profit"] == 0
+  profit = registered_item_obj.value - registered_expense_obj.amount
 
-# @pytest.mark.anyio
-# @pytest.mark.integration
-# async def test_get_prev_month_projects_profit_return_negative_number_success(
-#   integ_analytics_repo,
-#   registered_prev_month_project_obj,
-#   registered_prev_month_expense_obj
-# ):
-#   registered_prev_month_expense_obj.amount = Decimal("10000.00")
+  assert len(result) == 1
+  assert result[0]["id"] == registered_project_obj.id
+  assert result[0]["name"] == registered_project_obj.name
+  assert result[0]["total_item_value"] == registered_item_obj.value
+  assert result[0]["total_expense_amount"] == registered_expense_obj.amount
+  assert result[0]["profit"] == profit
 
-#   result = await integ_analytics_repo.get_prev_month_projects_profit(
-#     registered_prev_month_project_obj.user_id
-#   )
+@pytest.mark.anyio
+@pytest.mark.integration
+async def test_list_project_profits_return_zero_success(
+  integ_analytics_repo,
+  registered_client_obj,
+  registered_item_obj,
+  registered_expense_obj
+):
+  registered_item_obj.value = None
+  registered_expense_obj.amount = None
 
-#   assert result[0]["profit"] < 0
+  result = await integ_analytics_repo.list_project_profits(
+    registered_client_obj.user_id
+  )
 
-# @pytest.mark.anyio
-# @pytest.mark.integration
-# async def test_get_prev_month_projects_profit_return_empty_list_success(
-#   integ_analytics_repo,
-#   registered_project_obj
-# ):
-#   result = await integ_analytics_repo.get_prev_month_projects_profit(
-#     registered_project_obj.user_id
-#   )
+  assert result[0]["profit"] == 0
 
-#   assert len(result) == 0
-#   assert result == []
+@pytest.mark.anyio
+@pytest.mark.integration
+async def test_lsit_project_profits_return_negative_number_success(
+  integ_analytics_repo,
+  registered_client_obj,
+  registered_expense_obj
+):
+  registered_expense_obj.amount = Decimal("10000.00")
+
+  result = await integ_analytics_repo.list_project_profits(
+    registered_client_obj.user_id
+  )
+
+  assert result[0]["profit"] < 0
+
+@pytest.mark.anyio
+@pytest.mark.integration
+async def test_list_project_profits_return_empty_list_success(
+  integ_analytics_repo,
+  registered_client_obj
+):
+  result = await integ_analytics_repo.list_project_profits(
+    registered_client_obj.user_id
+  )
+
+  assert len(result) == 0
+  assert result == []
 
 
 # # get_item_type_avg_profit

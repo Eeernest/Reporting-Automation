@@ -70,7 +70,11 @@ def integ_project_obj(registered_client_obj):
 async def registered_project_obj(integ_project_service, integ_project_obj):
   return await integ_project_service.register_project(
     client_id=integ_project_obj.client_id,
-    name=integ_project_obj.name
+    name=integ_project_obj.name,
+    location=integ_project_obj.location,
+    description=integ_project_obj.description,
+    est_end_date=integ_project_obj.est_end_date,
+    act_end_date=integ_project_obj.act_end_date
   )
 
 @pytest.fixture
