@@ -8,7 +8,7 @@ class ProjectProfit(TypedDict):
   total_expense_amount: Decimal
   profit: Decimal
 
-class PrevMonthProjectProfit(TypedDict):
+class ProjectProfitSummary(TypedDict):
   id: int
   name: str
   total_item_value: Decimal
