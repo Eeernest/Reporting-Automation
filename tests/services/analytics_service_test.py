@@ -28,6 +28,51 @@ async def test_calculate_project_profit_success(
   assert result["profit"] == project_profit["profit"]
 
 
+# list_project_profits
+
+@pytest.mark.anyio
+@pytest.mark.unit
+async def test_list_project_profits_success(
+  mock_analytics_repo,
+  unit_analytics_service,
+  unit_project_obj,
+  unit_client_obj,
+):
+  project_profit = d.ProjectProfitSummary(
+    id=unit_project_obj.id,
+    name=unit_project_obj.name,
+    total_item_value=13000,
+    total_expense_amount=6000,
+    profit=7000
+  )
+
+  mock_analytics_repo.list_project_profits.return_value = [project_profit]
+
+  result = await unit_analytics_service.list_project_profits(
+    user_id=unit_client_obj.user_id
+  )
+
+  assert len(result) == 1
+  assert result[0]["id"] == unit_project_obj.id
+  assert result[0]["name"] == unit_project_obj.name
+  assert result[0]["total_item_value"] == project_profit["total_item_value"]
+  assert result[0]["total_expense_amount"] == project_profit["total_expense_amount"]
+  assert result[0]["profit"] == project_profit["profit"]
+
+@pytest.mark.anyio
+@pytest.mark.unit
+async def test_list_project_profits_return_empty_list_success(
+  mock_analytics_repo,
+  unit_analytics_service
+):
+  mock_analytics_repo.list_project_profits.return_value = []
+
+  result = await unit_analytics_service.list_project_profits(user_id=8492341)
+
+  assert len(result) == 0
+  assert result == []
+
+
 # get_prev_month_projecrs_profit
 
 # @pytest.mark.anyio
