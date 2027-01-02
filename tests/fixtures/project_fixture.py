@@ -78,23 +78,6 @@ async def registered_project_obj(integ_project_service, integ_project_obj):
   )
 
 @pytest.fixture
-async def registered_prev_month_project_obj(
-  integ_project_service,
-  integ_project_obj
-):
-  today = date.today()
-  first_of_current_month = today.replace(day=1)
-  last_of_past_month = first_of_current_month - timedelta(days=1)
-
-  integ_project_obj.act_end_date = last_of_past_month
-
-  return await integ_project_service.register_project(
-    client_id=integ_project_obj.client_id,
-    name=integ_project_obj.name,
-    act_end_date=integ_project_obj.act_end_date
-  )
-
-@pytest.fixture
 def unit_project_obj():
   return Project(
     id=11,
