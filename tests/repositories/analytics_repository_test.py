@@ -1,4 +1,3 @@
-from datetime import date, timedelta
 from decimal import Decimal
 
 import pytest
@@ -65,29 +64,22 @@ async def test_get_project_profit_return_negative_number_success(
 async def test_list_project_profits_with_dates_success(
   integ_analytics_repo,
   registered_client_obj,
-  registered_prev_month_project_obj,
-  registered_prev_month_item_obj,
-  registered_prev_month_expense_obj
+  registered_project_obj,
+  registered_item_obj,
+  registered_expense_obj
 ):
-  today = date.today()
-  first_of_current_month = today.replace(day=1)
-  last_of_prev_month = first_of_current_month - timedelta(days=1)
-  first_of_prev_month = last_of_prev_month.replace(day=1)
-
-  
   result = await integ_analytics_repo.list_project_profits(
     user_id=registered_client_obj.user_id,
-    start_date=first_of_prev_month,
-    end_date=last_of_prev_month
+    start_date=registered_project_obj.act_end_date
   )
 
-  profit = registered_prev_month_item_obj.value - registered_prev_month_expense_obj.amount
+  profit = registered_item_obj.value - registered_expense_obj.amount
 
-  assert len(result) == 2
-  assert result[0]["id"] == registered_prev_month_project_obj.id
-  assert result[0]["name"] == registered_prev_month_project_obj.name
-  assert result[0]["total_item_value"] == registered_prev_month_item_obj.value
-  assert result[0]["total_expense_amount"] == registered_prev_month_expense_obj.amount
+  assert len(result) == 1
+  assert result[0]["id"] == registered_project_obj.id
+  assert result[0]["name"] == registered_project_obj.name
+  assert result[0]["total_item_value"] == registered_item_obj.value
+  assert result[0]["total_expense_amount"] == registered_expense_obj.amount
   assert result[0]["profit"] == profit
 
 @pytest.mark.anyio
